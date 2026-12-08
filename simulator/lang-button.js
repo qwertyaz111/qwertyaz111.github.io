@@ -37,7 +37,7 @@
     var select = document.createElement('select');
     select.id = 'taikakusa-lang-select';
     select.setAttribute('aria-label', 'Language');
-    select.style.cssText = 'flex:0 0 auto;width:118px;max-width:42vw;' +
+    select.style.cssText = 'flex:0 0 auto;width:108px;max-width:42vw;' +
       'font-size:12px;padding:4px 6px;min-height:30px;border-radius:999px;' +
       'border:1.5px solid rgba(255,204,51,.7);background:rgba(255,255,255,.88);' +
       'color:#5c4b3a;box-shadow:0 2px 8px rgba(0,0,0,.08)';
@@ -66,6 +66,7 @@
       desc.parentNode.insertBefore(row, desc);
       desc.style.flex = '1 1 auto';
       desc.style.minWidth = '0';
+      desc.style.textAlign = 'left';
       row.appendChild(desc);
       row.appendChild(select);
     } else {
