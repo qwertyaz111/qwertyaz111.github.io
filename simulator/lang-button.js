@@ -150,9 +150,22 @@
       }
     });
   }
+  // Hub back-link label: renamed centrally so the 38 individual
+  // repositories stay untouched. Inside the wrapper the composed
+  // Japanese text is translated via the dictionary entry for the
+  // new label.
+  function setupHubLink() {
+    var links = document.querySelectorAll('a');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].textContent.trim() === 'ツール・シミュレーター一覧') {
+        links[i].textContent = '体格差シミュレーター一覧';
+      }
+    }
+  }
   function mount() {
     setupPanel();
     setupViewLabel();
+    setupHubLink();
     if (inFrame) return;
     if (!document.body || document.getElementById('taikakusa-lang-select')) return;
     var select = document.createElement('select');
