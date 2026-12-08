@@ -214,6 +214,18 @@
       select.appendChild(opt);
     });
     select.value = currentLang();
+    // Widen the selector just enough for long language names
+    // (Português, Bahasa Indonesia) so the label is never cut off.
+    // Japanese keeps the original 108px exactly.
+    if (select.value !== 'ja') {
+      try {
+        var label = select.options[select.selectedIndex].textContent;
+        var ctx = document.createElement('canvas').getContext('2d');
+        ctx.font = '12px system-ui, sans-serif';
+        var need = Math.ceil(ctx.measureText(label).width) + 42;
+        if (need > 112) select.style.width = need + 'px';
+      } catch (e) {}
+    }
     select.addEventListener('change', function () {
       try { localStorage.setItem('taikakusa-lang', select.value); } catch (e) {}
       var dest = select.value === 'ja'
@@ -251,6 +263,16 @@
       desc.style.flex = '1 1 auto';
       desc.style.minWidth = '0';
       desc.style.textAlign = 'left';
+      // Translated descriptions are longer and would wrap to two
+      // lines, pushing the panel content down versus the Japanese
+      // page. Keep them on one line (ellipsis) so the layout is
+      // identical in every language. Japanese is untouched.
+      if (select.value !== 'ja') {
+        desc.style.display = '-webkit-box';
+        desc.style.webkitLineClamp = '1';
+        desc.style.webkitBoxOrient = 'vertical';
+        desc.style.overflow = 'hidden';
+      }
       row.appendChild(desc);
       row.appendChild(select);
     } else {

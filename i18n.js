@@ -180,8 +180,18 @@
       if (!doc.getElementById('i18n-style')) {
         var st = doc.createElement('style');
         st.id = 'i18n-style';
-        st.textContent = '.app-title{font-size:clamp(14px,4.2vw,20px)!important;overflow-wrap:anywhere;min-width:0}' +
+        // Keep the title at the Japanese page's font size and on one
+        // line (ellipsis if the translation is long), so the panel
+        // layout matches direct access exactly.
+        st.textContent = '.app-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}' +
           '.panel-header>*{min-width:0;flex-shrink:1}' +
+          // Latin text has a shorter "normal" line-height than
+          // Japanese, which shrinks the title/buttons and shifts the
+          // whole panel up. Pin it to the Japanese ratio (28/19.2).
+          (['zh-cn', 'zh-tw', 'ko'].indexOf(lang) === -1
+            ? '#ui-panel,#view-label,button{line-height:1.4583}' +
+              '#ui-panel .hint{line-height:normal}'
+            : '') +
           'button,label,select{overflow-wrap:anywhere}';
         doc.head.appendChild(st);
       }
