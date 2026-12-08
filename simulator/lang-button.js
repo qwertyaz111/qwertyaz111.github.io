@@ -233,6 +233,17 @@
       select.appendChild(opt);
     });
     select.value = currentLang();
+    // Translated chart toggle labels (hand/foot comparison) are much
+    // longer than the Japanese ones and the three absolutely
+    // positioned pills would overlap and clip each other. Cap each
+    // pill's width and let its label wrap. Japanese is untouched.
+    if (select.value !== 'ja' && !document.getElementById('taikakusa-toggle-style')) {
+      var tstyle = document.createElement('style');
+      tstyle.id = 'taikakusa-toggle-style';
+      tstyle.textContent = '.ruler-toggle{max-width:31%;white-space:normal;' +
+        'line-height:1.2;font-size:11px;padding:5px 6px}';
+      document.head.appendChild(tstyle);
+    }
     // Widen the selector just enough for long language names
     // (Português, Bahasa Indonesia) so the label is never cut off.
     // Japanese keeps the original 108px exactly.

@@ -1,8 +1,70 @@
-/* Small language guide for non-Japanese browsers on the root entrance
-   and the Japanese hub. No redirect; Japanese browsers see nothing. */
+/* Language carry-over for the entrance page and the hub pages
+   (Japanese hub + the 19 language hubs), plus the small language
+   guide banner for non-Japanese browsers on the Japanese hub.
+   Once a language is chosen anywhere it is kept in localStorage
+   ('taikakusa-lang') and carried everywhere, like the saved
+   name/height: the Japanese hub forwards to the chosen language's
+   hub, the entrance button opens that hub, and arriving at a
+   language hub records that language. Choosing Japanese saves
+   'ja' and everything stays Japanese. No saved choice: every
+   page behaves as before (the banner only suggests, no redirect).
+   Simulator pages carry the language via simulator/lang-button.js;
+   the back link inside the translation wrapper already points at
+   the chosen language's hub (i18n.js). */
 (function () {
   'use strict';
   var LABELS = {en:'English',ko:'한국어','zh-cn':'简体中文','zh-tw':'繁體中文',es:'Español',id:'Bahasa Indonesia',vi:'Tiếng Việt',pt:'Português',de:'Deutsch',fr:'Français',it:'Italiano',ru:'Русский',pl:'Polski',tr:'Türkçe',th:'ไทย',sv:'Svenska',no:'Norsk',da:'Dansk',fi:'Suomi'};
+  var path = window.location.pathname;
+  var saved = null;
+  try { saved = localStorage.getItem('taikakusa-lang'); } catch (e) {}
+  if (saved !== 'ja' && !LABELS[saved]) saved = null;
+
+  function codeOf(value) {
+    var m = String(value || '').match(/\/(my-site-hub|en|ko|zh-cn|zh-tw|id|vi|th|es|pt|de|fr|it|sv|no|da|fi|pl|ru|tr)\/?$/);
+    if (!m) return null;
+    return m[1] === 'my-site-hub' ? 'ja' : m[1];
+  }
+  // Hub/entrance language dropdowns navigate via an inline onchange;
+  // record the choice in the capture phase, before that navigation.
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'SELECT') return;
+    if (!t.closest || !t.closest('.lang-nav,.lang-select-wrap')) return;
+    var code = codeOf(t.value);
+    if (code) {
+      try { localStorage.setItem('taikakusa-lang', code); } catch (err) {}
+    }
+  }, true);
+
+  var hubLang = path.match(/^\/(en|ko|zh-cn|zh-tw|id|vi|th|es|pt|de|fr|it|sv|no|da|fi|pl|ru|tr)\/?$/);
+  if (hubLang) {
+    // Arriving at a language hub (dropdown, back link, search) is
+    // that language being in use; keep it for everything after.
+    try { localStorage.setItem('taikakusa-lang', hubLang[1]); } catch (e) {}
+    return;
+  }
+  if (/^\/my-site-hub\/?$/.test(path)) {
+    if (saved && saved !== 'ja') {
+      window.location.replace('/' + saved + '/');
+      return;
+    }
+  } else if (path === '/' || path === '/index.html') {
+    // Entrance: no forced redirect (signboard role), but the button
+    // and the dropdown follow the saved language.
+    if (saved && saved !== 'ja') {
+      var btn = document.querySelector('a.btn');
+      if (btn) btn.setAttribute('href', '/' + saved + '/');
+      var sel = document.querySelector('.lang-select-wrap select');
+      if (sel) sel.value = '/' + saved + '/';
+    }
+    return;
+  } else {
+    return;
+  }
+
+  // Japanese hub only from here: guide banner for non-Japanese
+  // browsers that have not made a language choice yet.
+  if (saved) return;
   function match(tag) {
     tag = (tag || '').toLowerCase();
     if (tag.indexOf('zh-hant') === 0 || tag === 'zh-tw' || tag === 'zh-hk' || tag === 'zh-mo') return 'zh-tw';

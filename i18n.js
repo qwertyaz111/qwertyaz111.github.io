@@ -229,7 +229,15 @@
                 }
                 u.searchParams.set('text', translated);
               }
-              u.searchParams.set('url', window.location.href);
+              // Share the language landing page when inside one,
+              // otherwise this wrapper URL; either keeps the language.
+              var shareUrl = window.location.href;
+              try {
+                if (/^\/(en|ko|zh-cn|zh-tw|id|vi|th|es|pt|de|fr|it|sv|no|da|fi|pl|ru|tr)\/[a-z0-9][a-z0-9-]*\/?$/.test(window.top.location.pathname)) {
+                  shareUrl = window.top.location.href;
+                }
+              } catch (e) {}
+              u.searchParams.set('url', shareUrl);
               arguments[0] = u.toString();
             }
           } catch (e) { /* keep original */ }
