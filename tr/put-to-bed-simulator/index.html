@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Yatağa Yatırma Simülatörü | Boy Farkı Simülatörü</title>
 <meta name="description" content="Yatağa Yatırma Simülatörü. İki kişinin boyunu girerek birçok 3B sahnede boy ve vücut farklarını karşılaştırın.">
 <link rel="canonical" href="https://qwertyaz111.github.io/tr/put-to-bed-simulator/">
@@ -32,17 +32,32 @@
 <meta property="og:description" content="Yatağa Yatırma Simülatörü. İki kişinin boyunu girerek birçok 3B sahnede boy ve vücut farklarını karşılaştırın.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qwertyaz111.github.io/tr/put-to-bed-simulator/">
-<link rel="icon" sizes="256x256" href="/my-site-hub/favicon.png">
-<link rel="apple-touch-icon" href="/my-site-hub/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans JP',system-ui,sans-serif;background:#fdf6e3;color:#5c4b3a}h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}iframe{display:block;width:100%;height:100dvh;min-height:480px;border:0;background:#fff}main{max-width:760px;margin:0 auto;padding:16px 16px 36px;line-height:1.7;font-size:.92rem}main a{color:#8a5a00;font-weight:700}</style>
+<style>*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}iframe{display:block;width:100%;height:100dvh;border:0;background:transparent}</style>
 </head>
 <body>
-<h1>👶 Yatağa Yatırma Simülatörü</h1>
+<h1 class="sr-only">👶 Yatağa Yatırma Simülatörü</h1>
 <iframe src="/simulator/?lang=tr&target=put-to-bed-simulator" title="Yatağa Yatırma Simülatörü" allow="microphone; camera; autoplay; fullscreen"></iframe>
-<main>
+<main class="sr-only">
 <p>Yatağa Yatırma Simülatörü. İki kişinin boyunu girerek birçok 3B sahnede boy ve vücut farklarını karşılaştırın.</p>
 <p><a href="https://qwertyaz111.github.io/tr/">← Boy Farkı Simülatörü</a></p>
 </main>
+<script>
+(function(){var f=document.querySelector('iframe');if(!f)return;
+function fit(){try{
+var w=f.contentWindow,sim=w.document.getElementById('sim-frame');
+var doc=sim&&sim.contentDocument;if(!doc||!doc.body)return;
+var bg=getComputedStyle(doc.body).backgroundColor;
+if(bg&&bg!=='rgba(0, 0, 0, 0)'&&bg!=='transparent'){
+document.documentElement.style.background=bg;document.body.style.background=bg;
+w.document.body.style.background=bg;}
+var h=Math.max(doc.documentElement.scrollHeight,doc.body.scrollHeight);
+if(h>0&&Math.abs(h-f.clientHeight)>1)f.style.height=h+'px';
+}catch(e){}}
+f.addEventListener('load',fit);
+setInterval(fit,500);
+var t;window.addEventListener('resize',function(){clearTimeout(t);
+t=setTimeout(function(){f.style.height='100dvh';fit();},150);});
+})();
+</script>
 </body>
 </html>
