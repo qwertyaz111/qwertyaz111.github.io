@@ -162,7 +162,23 @@
       }
     }
   }
+  // Inside the wrapper the language selector floats at the top-right
+  // of the viewport, over the iframe. Shift the settings panel (or,
+  // for page-style tools, the whole page) down below it so the
+  // selector never covers the panel's close button, whatever the
+  // selected language name's length.
+  function setupFrameOffset() {
+    if (!inFrame || document.getElementById('taikakusa-frame-style')) return;
+    var style = document.createElement('style');
+    style.id = 'taikakusa-frame-style';
+    style.textContent = document.getElementById('ui-panel')
+      ? '#ui-panel{top:54px !important;' +
+        'max-height:calc(100dvh - 64px) !important}'
+      : 'body{padding-top:54px !important}';
+    document.head.appendChild(style);
+  }
   function mount() {
+    setupFrameOffset();
     setupPanel();
     setupViewLabel();
     setupHubLink();
