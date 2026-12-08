@@ -147,7 +147,15 @@
             if (typeof url === 'string' && /twitter\.com\/intent\/tweet|x\.com\/intent/.test(url)) {
               var u = new URL(url);
               var text = u.searchParams.get('text');
-              if (text) u.searchParams.set('text', translateText(text));
+              if (text) {
+                var translated = translateText(text);
+                // Keep the Japanese simulator hashtag (collects posts);
+                // add one shared English tag for non-Japanese display.
+                if (LANGS.indexOf(lang) !== -1 && translated.indexOf('#HeightDifference') === -1) {
+                  translated += (translated.endsWith('\n') ? '' : '\n') + '#HeightDifference';
+                }
+                u.searchParams.set('text', translated);
+              }
               u.searchParams.set('url', window.location.href);
               arguments[0] = u.toString();
             }

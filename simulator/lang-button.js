@@ -31,6 +31,13 @@
   ];
   function mount() {
     if (!document.body || document.getElementById('taikakusa-lang-select')) return;
+    // On narrow screens the settings panel spans the full width, so move
+    // it below the language selector instead of overlapping its header.
+    var style = document.createElement('style');
+    style.textContent = '@media (max-width:640px){' +
+      '#ui-panel{top:56px !important;max-height:calc(100dvh - 66px) !important}' +
+      '}';
+    document.head.appendChild(style);
     var select = document.createElement('select');
     select.id = 'taikakusa-lang-select';
     select.setAttribute('aria-label', 'Language');
