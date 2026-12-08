@@ -1,11 +1,10 @@
-/* Language selector for direct simulator pages.
-   Loaded by each wholesome simulator with one script tag. Choosing a
-   non-Japanese language opens the same simulator through the wrapper.
-   Inside the wrapper iframe the selector is not added (the wrapper has
-   its own), but the collapsed-panel display below still applies.
+/* Language selector for simulator pages, direct and inside the
+   translation wrapper alike. Loaded by each wholesome simulator with
+   one script tag. Choosing a non-Japanese language opens the same
+   simulator through the wrapper; choosing Japanese leaves it.
    The selector sits beside the description text inside the settings
    panel (or page header), so it scrolls away with the content and
-   disappears when the panel is closed. */
+   disappears when the panel is closed — same in every language. */
 (function () {
   'use strict';
   var inFrame = window.top !== window.self;
@@ -162,27 +161,25 @@
       }
     }
   }
-  // Inside the wrapper the language selector floats at the top-right
-  // of the viewport, over the iframe. Shift the settings panel (or,
-  // for page-style tools, the whole page) down below it so the
-  // selector never covers the panel's close button, whatever the
-  // selected language name's length.
-  function setupFrameOffset() {
-    if (!inFrame || document.getElementById('taikakusa-frame-style')) return;
-    var style = document.createElement('style');
-    style.id = 'taikakusa-frame-style';
-    style.textContent = document.getElementById('ui-panel')
-      ? '#ui-panel{top:54px !important;' +
-        'max-height:calc(100dvh - 64px) !important}'
-      : 'body{padding-top:54px !important}';
-    document.head.appendChild(style);
+  function currentLang() {
+    var lang = null;
+    if (inFrame) {
+      try {
+        lang = new URLSearchParams(window.top.location.search).get('lang');
+      } catch (e) {}
+    }
+    if (!lang && inFrame) {
+      try { lang = localStorage.getItem('taikakusa-lang'); } catch (e) {}
+    }
+    for (var i = 0; i < LANGS.length; i++) {
+      if (LANGS[i][0] === lang) return lang;
+    }
+    return 'ja';
   }
   function mount() {
-    setupFrameOffset();
     setupPanel();
     setupViewLabel();
     setupHubLink();
-    if (inFrame) return;
     if (!document.body || document.getElementById('taikakusa-lang-select')) return;
     var select = document.createElement('select');
     select.id = 'taikakusa-lang-select';
@@ -197,12 +194,17 @@
       opt.textContent = pair[1];
       select.appendChild(opt);
     });
-    select.value = 'ja';
+    select.value = currentLang();
     select.addEventListener('change', function () {
-      if (select.value === 'ja') return;
       try { localStorage.setItem('taikakusa-lang', select.value); } catch (e) {}
-      window.location.href = '/simulator/?lang=' + encodeURIComponent(select.value) +
-        '&target=' + encodeURIComponent(slug);
+      var dest = select.value === 'ja'
+        ? '/' + slug + '/'
+        : '/simulator/?lang=' + encodeURIComponent(select.value) +
+          '&target=' + encodeURIComponent(slug);
+      if (inFrame) {
+        try { window.top.location.href = dest; return; } catch (e) {}
+      }
+      window.location.href = dest;
     });
     // Place the selector beside the description text. Panel simulators
     // use .app-description inside #ui-content (hidden when the panel is

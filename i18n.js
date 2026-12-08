@@ -85,10 +85,14 @@
       return;
     }
     if (root.nodeType !== 1) return;
+    // Keep language names in the selector in their native form.
+    if (root.id === 'taikakusa-lang-select' ||
+        (root.closest && root.closest('#taikakusa-lang-select'))) return;
     var doc = root.ownerDocument;
     var walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
       acceptNode: function (n) {
-        if (n.nodeType === 1 && (n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.tagName === 'TEXTAREA')) {
+        if (n.nodeType === 1 && (n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.tagName === 'TEXTAREA' ||
+            n.id === 'taikakusa-lang-select')) {
           return NodeFilter.FILTER_REJECT;
         }
         return NodeFilter.FILTER_ACCEPT;
@@ -118,6 +122,13 @@
     var win = frame.contentWindow;
     var doc = frame.contentDocument;
     if (!win || !doc || !doc.body) return;
+    // Normal UI is the in-page selector beside the description
+    // (lang-button.js). Only if a simulator lacks it, fall back to
+    // the wrapper's fixed selector.
+    if (select) {
+      select.style.display =
+        doc.getElementById('taikakusa-lang-select') ? 'none' : 'block';
+    }
     if (dict) {
       doc.documentElement.lang = lang;
       if (!doc.getElementById('i18n-style')) {
