@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trình mô phỏng chênh lệch chiều cao</title>
+<meta name="description" content="Nhập chiều cao của hai người và so sánh chênh lệch chiều cao, vóc dáng trong các cảnh 3D như ôm, kabedon và bế kiểu công chúa.">
+<link rel="canonical" href="https://qwertyaz111.github.io/vi/">
+<link rel="alternate" hreflang="ja" href="https://qwertyaz111.github.io/my-site-hub/">
+<link rel="alternate" hreflang="en" href="https://qwertyaz111.github.io/en/">
+<link rel="alternate" hreflang="ko" href="https://qwertyaz111.github.io/ko/">
+<link rel="alternate" hreflang="zh-CN" href="https://qwertyaz111.github.io/zh-cn/">
+<link rel="alternate" hreflang="zh-TW" href="https://qwertyaz111.github.io/zh-tw/">
+<link rel="alternate" hreflang="es" href="https://qwertyaz111.github.io/es/">
+<link rel="alternate" hreflang="id" href="https://qwertyaz111.github.io/id/">
+<link rel="alternate" hreflang="vi" href="https://qwertyaz111.github.io/vi/">
+<link rel="alternate" hreflang="pt" href="https://qwertyaz111.github.io/pt/">
+<link rel="alternate" hreflang="x-default" href="https://qwertyaz111.github.io/my-site-hub/">
+<meta property="og:site_name" content="体格差シミュレーター">
+<meta property="og:title" content="Trình mô phỏng chênh lệch chiều cao">
+<meta property="og:description" content="Nhập chiều cao của hai người và so sánh chênh lệch chiều cao, vóc dáng trong các cảnh 3D như ôm, kabedon và bế kiểu công chúa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qwertyaz111.github.io/vi/">
+<link rel="icon" sizes="256x256" href="/my-site-hub/favicon.png">
+<link rel="apple-touch-icon" href="/my-site-hub/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{font-family:'Noto Sans JP','Helvetica Neue',Arial,sans-serif;background:#fdf6e3;color:#5c4b3a;margin:0;padding:14px 10px 48px;display:flex;flex-direction:column;align-items:center;min-height:100vh;-webkit-text-size-adjust:100%}
+header{text-align:center;max-width:640px;width:100%}
+h1{font-weight:700;font-size:clamp(1.15rem,5vw,1.6rem);line-height:1.25;margin:6px 0 8px;overflow-wrap:anywhere}
+.intro{font-size:.82rem;line-height:1.55;color:#7a6857;margin:0 auto 8px;max-width:560px}
+.note{font-size:.72rem;line-height:1.4;color:#8c7b6a;margin:0 auto 12px}
+.lang-nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:640px;margin:0 0 14px}
+.lang-nav a{font-size:.72rem;font-weight:700;color:#5c4b3a;background:#fff;border:1.5px solid rgba(255,204,51,.55);border-radius:999px;padding:5px 10px;text-decoration:none}
+.lang-nav a.current{background:linear-gradient(135deg,#fff3cd,#ffcc33);border-color:#ffb347}
+.container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:600px;width:100%}
+.card{background:#fff;border-radius:18px;padding:14px 12px;text-decoration:none;color:inherit;box-shadow:0 4px 12px rgba(230,170,60,.14);border:1.5px solid rgba(255,204,51,.5);display:flex;align-items:center;gap:8px;min-height:64px}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 18px #ffcc3366}
+.icon{font-size:1.25rem;line-height:1;flex-shrink:0}
+.card-title{font-weight:700;font-size:.8rem;line-height:1.35;overflow-wrap:anywhere}
+footer{margin-top:20px;font-size:.75rem}
+footer a{color:#5c4b3a;font-weight:700}
+@media (max-width:380px){.card{padding:12px 9px}.card-title{font-size:.74rem}}
+</style>
+</head>
+<body>
+<header>
+<h1>Trình mô phỏng chênh lệch chiều cao</h1>
+<p class="intro">Nhập chiều cao của hai người để so sánh chênh lệch chiều cao và vóc dáng trong nhiều cảnh 3D.</p>
+<p class="note">Trang của từng trình mô phỏng dùng tiếng Nhật.</p>
+<nav class="lang-nav" aria-label="Language"><a href="https://qwertyaz111.github.io/my-site-hub/" hreflang="ja">日本語</a><a href="https://qwertyaz111.github.io/en/" hreflang="en">English</a><a href="https://qwertyaz111.github.io/ko/" hreflang="ko">한국어</a><a href="https://qwertyaz111.github.io/zh-cn/" hreflang="zh-CN">简体中文</a><a href="https://qwertyaz111.github.io/zh-tw/" hreflang="zh-TW">繁體中文</a><a href="https://qwertyaz111.github.io/es/" hreflang="es">Español</a><a href="https://qwertyaz111.github.io/id/" hreflang="id">Bahasa Indonesia</a><a class="current" href="https://qwertyaz111.github.io/vi/" hreflang="vi">Tiếng Việt</a><a href="https://qwertyaz111.github.io/pt/" hreflang="pt">Português</a></nav>
+</header>
+<main class="container">
+<a class="card" href="https://qwertyaz111.github.io/hand-size-comparison/"><span class="icon" aria-hidden="true">✋</span><span class="card-title">So sánh kích thước bàn tay</span></a>
+<a class="card" href="https://qwertyaz111.github.io/foot-size-comparison/"><span class="icon" aria-hidden="true">🦶</span><span class="card-title">So sánh kích thước bàn chân</span></a>
+<a class="card" href="https://qwertyaz111.github.io/eye-level-simulator/"><span class="icon" aria-hidden="true">👀</span><span class="card-title">Mô phỏng chênh lệch tầm mắt</span></a>
+<a class="card" href="https://qwertyaz111.github.io/shared-shirt-simulator/"><span class="icon" aria-hidden="true">👔</span><span class="card-title">Mô phỏng mặc áo bạn trai</span></a>
+<a class="card" href="https://qwertyaz111.github.io/stroll-date-simulator/"><span class="icon" aria-hidden="true">👣</span><span class="card-title">Mô phỏng đi dạo cùng nhau</span></a>
+<a class="card" href="https://qwertyaz111.github.io/kabedon-floor-simulator/"><span class="icon" aria-hidden="true">💓</span><span class="card-title">Mô phỏng kabedon trên sàn</span></a>
+<a class="card" href="https://qwertyaz111.github.io/3d-height-comparison/"><span class="icon" aria-hidden="true">📏</span><span class="card-title">So sánh chiều cao 3D</span></a>
+<a class="card" href="https://qwertyaz111.github.io/hug-simulator/"><span class="icon" aria-hidden="true">🫂</span><span class="card-title">Mô phỏng ôm</span></a>
+<a class="card" href="https://qwertyaz111.github.io/cuddling-simulator/"><span class="icon" aria-hidden="true">💤</span><span class="card-title">Mô phỏng ngủ ôm nhau</span></a>
+<a class="card" href="https://qwertyaz111.github.io/couple-pic-simulator/"><span class="icon" aria-hidden="true">🤳</span><span class="card-title">Mô phỏng chụp ảnh đôi</span></a>
+<a class="card" href="https://qwertyaz111.github.io/kiss-simulator/"><span class="icon" aria-hidden="true">💋</span><span class="card-title">Mô phỏng hôn</span></a>
+<a class="card" href="https://qwertyaz111.github.io/aiaigasa-simulator/"><span class="icon" aria-hidden="true">☔</span><span class="card-title">Mô phỏng che chung một ô</span></a>
+<a class="card" href="https://qwertyaz111.github.io/photo-booth-simulator/"><span class="icon" aria-hidden="true">📸</span><span class="card-title">Mô phỏng buồng chụp ảnh</span></a>
+<a class="card" href="https://qwertyaz111.github.io/sitting-simulator/"><span class="icon" aria-hidden="true">🪑</span><span class="card-title">Mô phỏng ngồi cạnh nhau</span></a>
+<a class="card" href="https://qwertyaz111.github.io/kabedon-simulator/"><span class="icon" aria-hidden="true">🧱</span><span class="card-title">Mô phỏng kabedon</span></a>
+<a class="card" href="https://qwertyaz111.github.io/stay-at-home-date-simulator/"><span class="icon" aria-hidden="true">🏠</span><span class="card-title">Mô phỏng hẹn hò tại nhà</span></a>
+<a class="card" href="https://qwertyaz111.github.io/lap-pillow-simulator/"><span class="icon" aria-hidden="true">🦵</span><span class="card-title">Mô phỏng gối đầu lên đùi</span></a>
+<a class="card" href="https://qwertyaz111.github.io/sharing-a-scarf-simulator/"><span class="icon" aria-hidden="true">🧣</span><span class="card-title">Mô phỏng quàng chung khăn</span></a>
+<a class="card" href="https://qwertyaz111.github.io/piggyback-simulator/"><span class="icon" aria-hidden="true">🎒</span><span class="card-title">Mô phỏng cõng trên lưng</span></a>
+<a class="card" href="https://qwertyaz111.github.io/put-to-bed-simulator/"><span class="icon" aria-hidden="true">👶</span><span class="card-title">Mô phỏng ru ngủ</span></a>
+<a class="card" href="https://qwertyaz111.github.io/bookshelf-simulator/"><span class="icon" aria-hidden="true">📚</span><span class="card-title">Mô phỏng giá sách</span></a>
+<a class="card" href="https://qwertyaz111.github.io/princess-carry-simulator/"><span class="icon" aria-hidden="true">👸</span><span class="card-title">Mô phỏng bế kiểu công chúa</span></a>
+<a class="card" href="https://qwertyaz111.github.io/leg-hold-simulator/"><span class="icon" aria-hidden="true">🤲</span><span class="card-title">Mô phỏng ngồi trên đùi</span></a>
+<a class="card" href="https://qwertyaz111.github.io/hakozume-simulator/"><span class="icon" aria-hidden="true">📦</span><span class="card-title">Mô phỏng chui chung vào hộp</span></a>
+<a class="card" href="https://qwertyaz111.github.io/straddling-simulator/"><span class="icon" aria-hidden="true">🏇</span><span class="card-title">Mô phỏng ngồi dạng chân</span></a>
+<a class="card" href="https://qwertyaz111.github.io/beddon-simulator/"><span class="icon" aria-hidden="true">🛏</span><span class="card-title">Mô phỏng kabedon trên giường</span></a>
+<a class="card" href="https://qwertyaz111.github.io/propose-simulator/"><span class="icon" aria-hidden="true">💍</span><span class="card-title">Mô phỏng cầu hôn</span></a>
+<a class="card" href="https://qwertyaz111.github.io/piggyback-ride-simulator/"><span class="icon" aria-hidden="true">🦒</span><span class="card-title">Mô phỏng cưỡi trên vai</span></a>
+<a class="card" href="https://qwertyaz111.github.io/auditory-simulator/"><span class="icon" aria-hidden="true">🗣</span><span class="card-title">Mô phỏng cách nghe giọng nói</span></a>
+<a class="card" href="https://qwertyaz111.github.io/handhold-simulator/"><span class="icon" aria-hidden="true">🤝</span><span class="card-title">Mô phỏng nắm tay</span></a>
+<a class="card" href="https://qwertyaz111.github.io/cheek-cupping-simulator/"><span class="icon" aria-hidden="true">🫪</span><span class="card-title">Mô phỏng ôm má</span></a>
+<a class="card" href="https://qwertyaz111.github.io/chin-lift-simulator/"><span class="icon" aria-hidden="true">🤌</span><span class="card-title">Mô phỏng nâng cằm</span></a>
+<a class="card" href="https://qwertyaz111.github.io/koala-hug-simulator/"><span class="icon" aria-hidden="true">🐨</span><span class="card-title">Mô phỏng ôm koala</span></a>
+<a class="card" href="https://qwertyaz111.github.io/color-mat-game-simulator/"><span class="icon" aria-hidden="true">🎨</span><span class="card-title">Mô phỏng trò chơi thảm màu</span></a>
+<a class="card" href="https://qwertyaz111.github.io/duet-simulator/"><span class="icon" aria-hidden="true">🎵</span><span class="card-title">Mô phỏng song tấu</span></a>
+<a class="card" href="https://qwertyaz111.github.io/quartet-simulator/"><span class="icon" aria-hidden="true">🎻</span><span class="card-title">Mô phỏng tứ tấu</span></a>
+<a class="card" href="https://qwertyaz111.github.io/suitcase-simulator/"><span class="icon" aria-hidden="true">🧳</span><span class="card-title">Mô phỏng vali</span></a>
+<a class="card" href="https://qwertyaz111.github.io/club-activity-simulator/"><span class="icon" aria-hidden="true">🏅</span><span class="card-title">Mô phỏng câu lạc bộ trường học</span></a>
+</main>
+<footer><a href="https://qwertyaz111.github.io/my-site-hub/" hreflang="ja">日本語</a></footer>
+</body>
+</html>
