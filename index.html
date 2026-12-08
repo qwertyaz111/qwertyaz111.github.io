@@ -20,15 +20,6 @@
   "url": "https://qwertyaz111.github.io/"
 }
 </script>
-<style>
-body{font-family:'Noto Sans JP','Helvetica Neue',Arial,sans-serif;background:#fdf6e3;color:#5c4b3a;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
-main{max-width:560px}
-h1{font-size:clamp(1.4rem,6vw,2rem)}
-a{display:inline-block;margin-top:16px;padding:12px 22px;border-radius:999px;background:#5c4b3a;color:#fff;text-decoration:none;font-weight:700}
-/* lang-dropdown:start */
-.lang-select-wrap{position:absolute;top:10px;right:10px;margin:0;z-index:20}.lang-select-wrap select{font:inherit;font-size:.8rem;font-weight:700;color:#5c4b3a;background:rgba(255,255,255,.92);border:1.5px solid rgba(255,204,51,.7);border-radius:999px;padding:5px 8px;min-height:34px;max-width:min(52vw,220px);cursor:pointer}
-/* lang-dropdown:end */
-</style>
 <!-- seo-hreflang:start -->
 <link rel="alternate" hreflang="ja" href="https://qwertyaz111.github.io/my-site-hub/">
 <link rel="alternate" hreflang="en" href="https://qwertyaz111.github.io/en/">
@@ -52,16 +43,73 @@ a{display:inline-block;margin-top:16px;padding:12px 22px;border-radius:999px;bac
 <link rel="alternate" hreflang="tr" href="https://qwertyaz111.github.io/tr/">
 <link rel="alternate" hreflang="x-default" href="https://qwertyaz111.github.io/my-site-hub/">
 <!-- seo-hreflang:end -->
+<style>
+*{box-sizing:border-box}
+body{font-family:'Noto Sans JP','Helvetica Neue',Arial,sans-serif;background:#fdf6e3;color:#5c4b3a;margin:0;width:100vw;height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;position:relative}
+body::before{content:'';position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 85% 6%,rgba(255,204,51,.22),transparent 320px),radial-gradient(circle at 5% 94%,rgba(244,164,184,.20),transparent 340px),radial-gradient(circle at 50% 50%,rgba(255,255,255,.55),transparent 560px)}
+.figures{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.photo{position:absolute;background:#fff;padding:8px 8px 30px;box-shadow:0 10px 24px rgba(92,75,58,.28)}
+.photo img{display:block;width:100%;aspect-ratio:.72;object-fit:cover;object-position:center 42%}
+main{z-index:2;width:min(520px,100%);text-align:center;background:rgba(255,251,240,.93);border:1.5px solid rgba(236,217,174,.9);border-radius:28px;padding:34px 28px 30px;box-shadow:0 18px 44px rgba(92,75,58,.18)}
+.logo{width:52px;height:52px;border-radius:15px;object-fit:cover;box-shadow:0 4px 12px rgba(92,75,58,.18)}
+h1{font-size:clamp(1.65rem,7.4vw,2.45rem);font-weight:900;letter-spacing:.02em;line-height:1.3;margin:14px 0 0;white-space:nowrap}
+.sub{margin:14px 0 0;font-size:clamp(.95rem,4vw,1.05rem);line-height:1.8;color:#7a6650}
+.btn{display:block;margin-top:24px;padding:18px 10px;border-radius:999px;background:#5c4b3a;color:#fff;text-decoration:none;font-weight:900;font-size:clamp(.92rem,4.4vw,1.15rem);letter-spacing:.02em;white-space:nowrap;box-shadow:0 10px 22px rgba(92,75,58,.32)}
+.btn:active{transform:scale(.98)}
+/* lang-dropdown:start */
+.lang-select-wrap{position:absolute;top:10px;right:10px;margin:0;z-index:20}.lang-select-wrap select{font:inherit;font-size:.8rem;font-weight:700;color:#5c4b3a;background:rgba(255,255,255,.92);border:1.5px solid rgba(255,204,51,.7);border-radius:999px;padding:5px 8px;min-height:34px;max-width:min(52vw,220px);cursor:pointer}
+/* lang-dropdown:end */
+</style>
 </head>
 <body>
-<main>
+<div class="figures" id="figures" aria-hidden="true"></div>
+<main id="card">
+<img class="logo" src="/favicon.png" alt="">
 <h1>体格差シミュレーター</h1>
-<p>身長差・体格差を場面ごとに確認できるシミュレーター一覧です。</p>
-<a href="/my-site-hub/">シミュレーター一覧を開く</a>
+<p class="sub">身長差・体格差を場面ごとに<br>確認できるシミュレーター一覧です。</p>
+<a class="btn" href="/my-site-hub/">体格差シミュレーター一覧を開く</a>
 <!-- lang-dropdown:start -->
 <p class="lang-select-wrap"><select aria-label="Language" onchange="location.href=this.value"><option value="/my-site-hub/" selected>🇯🇵 日本語</option><option value="/en/">🇺🇸/🇬🇧 English</option><option value="/ko/">🇰🇷 한국어</option><option value="/zh-cn/">🇨🇳 简体中文</option><option value="/zh-tw/">🇹🇼 繁體中文</option><option value="/id/">🇮🇩 Bahasa Indonesia</option><option value="/vi/">🇻🇳 Tiếng Việt</option><option value="/th/">🇹🇭 ไทย</option><option value="/es/">🇪🇸 Español</option><option value="/pt/">🇧🇷/🇵🇹 Português</option><option value="/de/">🇩🇪 Deutsch</option><option value="/fr/">🇫🇷 Français</option><option value="/it/">🇮🇹 Italiano</option><option value="/sv/">🇸🇪 Svenska</option><option value="/no/">🇳🇴 Norsk</option><option value="/da/">🇩🇰 Dansk</option><option value="/fi/">🇫🇮 Suomi</option><option value="/pl/">🇵🇱 Polski</option><option value="/ru/">🇷🇺 Русский</option><option value="/tr/">🇹🇷 Türkçe</option></select></p>
 <!-- lang-dropdown:end -->
 </main>
-<script src="/lang-banner.js"></script>
+<script src="/entrance-photos.js"></script>
+<script>
+const SETS={
+ mobile:{dw:390,dh:844,figs:[
+  ['hug-simulator',66,134,118,-5],['couple-pic-simulator',192,112,82,3],
+  ['aiaigasa-simulator',314,148,104,5],['chin-lift-simulator',60,710,92,7],
+  ['propose-simulator',156,720,126,-3],['cheek-cupping-simulator',254,708,108,-4],
+  ['koala-hug-simulator',338,714,84,5]]},
+ tablet:{dw:768,dh:1024,figs:[
+  ['hug-simulator',132,156,132,-5],['couple-pic-simulator',384,132,94,3],
+  ['aiaigasa-simulator',636,154,118,5],['kiss-simulator',92,362,98,-6],
+  ['piggyback-ride-simulator',672,362,124,6],['cheek-cupping-simulator',94,666,104,-4],
+  ['stroll-date-simulator',676,666,92,6],['chin-lift-simulator',162,884,126,7],
+  ['propose-simulator',384,892,146,-3],['koala-hug-simulator',608,886,100,5]]},
+ desktop:{dw:1280,dh:800,figs:[
+  ['hug-simulator',182,136,128,-5],['couple-pic-simulator',480,118,92,3],
+  ['sharing-a-scarf-simulator',772,128,118,-6],['aiaigasa-simulator',1068,134,102,5],
+  ['kiss-simulator',194,334,96,-6],['piggyback-ride-simulator',1082,334,126,6],
+  ['princess-carry-simulator',196,548,104,-4],['stroll-date-simulator',1086,548,90,6],
+  ['chin-lift-simulator',272,686,122,7],['propose-simulator',552,690,148,-3],
+  ['cheek-cupping-simulator',790,690,100,-4],['koala-hug-simulator',1042,688,116,5]]}
+};
+function layout(){
+  const box=document.getElementById('figures');box.innerHTML='';
+  const W=innerWidth,H=innerHeight;
+  const set=W<=480?SETS.mobile:(W<1000?SETS.tablet:SETS.desktop);
+  const kx=W/set.dw,ky=H/set.dh;
+  for(const [scene,cx,cy,w,rot] of set.figs){
+    const div=document.createElement('div');div.className='photo';
+    div.style.width=(w*kx)+'px';
+    div.style.left=(cx*kx)+'px';div.style.top=(cy*ky)+'px';
+    div.style.transform='translate(-50%,-50%) rotate('+rot+'deg)';
+    const img=document.createElement('img');img.alt='';
+    img.src=window.ENTRANCE_PHOTOS[scene];
+    div.appendChild(img);box.appendChild(div);
+  }
+}
+addEventListener('resize',layout);layout();
+</script>
 </body>
 </html>
