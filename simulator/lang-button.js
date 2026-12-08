@@ -69,11 +69,31 @@
   // View label (bottom-right pill): tapping it cycles the viewpoint,
   // same as the "視点を切り替える" button in the panel. A "↻" prefix
   // shows it is tappable. Applies inside the wrapper iframe too.
+  // The panel button also shows the current viewpoint, club-activity
+  // style: "視点を切り替える（現在：全体三人称）". The name is derived
+  // from the label text, so no per-simulator change is needed; the
+  // wrapper translator then translates the composed Japanese string
+  // with the existing dictionary entries.
   function setupViewLabel() {
     var label = document.getElementById('view-label');
     if (!label || label.dataset.taikakusaViewTap) return;
     var btn = document.querySelector('button[onclick*="switchView"]');
     if (!btn && typeof window.switchView !== 'function') return;
+    var syncButton = function () {
+      if (!btn) return;
+      var text = label.textContent.replace(/↻/g, '').trim();
+      if (!text) return;
+      // Inside the translation wrapper the label is translated after
+      // we compose the Japanese button text; that mutation must not
+      // overwrite the button with the translated name.
+      if (!/[぀-ヿ一-鿿]/.test(text)) return;
+      var name = text;
+      if (text === '三人称視点') name = '全体三人称';
+      var m = text.match(/^(.+?)\s*の視点$/);
+      if (m) name = m[1] + ' 一人称';
+      var next = '🔄 視点を切り替える（現在：' + name + '）';
+      if (btn.textContent !== next) btn.textContent = next;
+    };
     label.dataset.taikakusaViewTap = '1';
     label.style.pointerEvents = 'auto';
     label.style.cursor = 'pointer';
@@ -90,7 +110,11 @@
       label.insertBefore(icon, label.firstChild);
     };
     ensureIcon();
-    new MutationObserver(ensureIcon).observe(label,
+    syncButton();
+    new MutationObserver(function () {
+      ensureIcon();
+      syncButton();
+    }).observe(label,
       { childList: true, characterData: true, subtree: true });
     var advance = function () {
       if (btn) btn.click();
