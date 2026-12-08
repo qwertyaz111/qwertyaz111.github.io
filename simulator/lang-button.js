@@ -1,7 +1,10 @@
 /* Language selector for direct simulator pages.
    Loaded by each wholesome simulator with one script tag. Choosing a
    non-Japanese language opens the same simulator through the wrapper.
-   Inside the wrapper iframe this does nothing (the wrapper has its own). */
+   Inside the wrapper iframe this does nothing (the wrapper has its own).
+   The selector sits beside the description text inside the settings
+   panel (or page header), so it scrolls away with the content and
+   disappears when the panel is closed. */
 (function () {
   'use strict';
   if (window.top !== window.self) return;
@@ -31,20 +34,13 @@
   ];
   function mount() {
     if (!document.body || document.getElementById('taikakusa-lang-select')) return;
-    // On narrow screens the settings panel spans the full width, so move
-    // it below the language selector instead of overlapping its header.
-    var style = document.createElement('style');
-    style.textContent = '@media (max-width:640px){' +
-      '#ui-panel{top:56px !important;max-height:calc(100dvh - 66px) !important}' +
-      '}';
-    document.head.appendChild(style);
     var select = document.createElement('select');
     select.id = 'taikakusa-lang-select';
     select.setAttribute('aria-label', 'Language');
-    select.style.cssText = 'position:fixed;top:8px;right:8px;z-index:9999;' +
-      'font-size:13px;padding:6px 8px;min-height:36px;border-radius:999px;' +
+    select.style.cssText = 'flex:0 0 auto;width:118px;max-width:42vw;' +
+      'font-size:12px;padding:4px 6px;min-height:30px;border-radius:999px;' +
       'border:1.5px solid rgba(255,204,51,.7);background:rgba(255,255,255,.88);' +
-      'color:#5c4b3a;max-width:38vw;box-shadow:0 2px 8px rgba(0,0,0,.12)';
+      'color:#5c4b3a;box-shadow:0 2px 8px rgba(0,0,0,.08)';
     LANGS.forEach(function (pair) {
       var opt = document.createElement('option');
       opt.value = pair[0];
@@ -58,7 +54,29 @@
       window.location.href = '/simulator/?lang=' + encodeURIComponent(select.value) +
         '&target=' + encodeURIComponent(slug);
     });
-    document.body.appendChild(select);
+    // Place the selector beside the description text. Panel simulators
+    // use .app-description inside #ui-content (hidden when the panel is
+    // collapsed); page-style tools use .description.
+    var desc = document.querySelector('#ui-content .app-description') ||
+      document.querySelector('.app-description') ||
+      document.querySelector('.description');
+    if (desc && desc.parentNode) {
+      var row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:flex-start;gap:8px';
+      desc.parentNode.insertBefore(row, desc);
+      desc.style.flex = '1 1 auto';
+      desc.style.minWidth = '0';
+      row.appendChild(desc);
+      row.appendChild(select);
+    } else {
+      // Fallback: static placement at the top of the panel content,
+      // or the top of the page. Never fixed to the viewport.
+      var host = document.getElementById('ui-content') || document.body;
+      var wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex;justify-content:flex-end;padding:4px 0';
+      wrap.appendChild(select);
+      host.insertBefore(wrap, host.firstChild);
+    }
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mount);
