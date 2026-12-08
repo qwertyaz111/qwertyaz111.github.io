@@ -148,7 +148,16 @@
               var u = new URL(url);
               var text = u.searchParams.get('text');
               if (text) {
-                var translated = translateText(text);
+                // Protect hashtags from translation (keep Japanese tags).
+                var tags = [];
+                var protectedText = text.replace(/#[^\s#]+/g, function (m) {
+                  tags.push(m);
+                  return '\u0001' + (tags.length - 1) + '\u0002';
+                });
+                var translated = translateText(protectedText).replace(
+                  /\u0001(\d+)\u0002/g,
+                  function (_m, i) { return tags[Number(i)]; }
+                );
                 // Keep the Japanese simulator hashtag (collects posts);
                 // add one shared English tag for non-Japanese display.
                 if (LANGS.indexOf(lang) !== -1 && translated.indexOf('#HeightDifference') === -1) {
