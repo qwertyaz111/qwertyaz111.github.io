@@ -50,6 +50,10 @@
   var dict = null;
   var keysByLen = [];
 
+  // Single-pass replacement over the ORIGINAL string only (longest key
+  // first at each position). The output is never rescanned, so a
+  // translation that itself contains a source key (zh 三人称→第三人称,
+  // es/id "Kote (小手)") cannot cascade within one call.
   function translateText(s) {
     if (!dict || !s || !/[\u3040-\u30ff\u4e00-\u9fff]/.test(s)) return s;
     var trimmed = s.trim();
@@ -58,12 +62,59 @@
     }
     var m = s.match(/^(\s*)(.+?)\s*の視点(\s*)$/);
     if (m && dict['の視点']) return m[1] + m[2] + dict['の視点'] + m[3];
-    var out = s;
-    for (var i = 0; i < keysByLen.length; i++) {
-      var k = keysByLen[i];
-      if (out.indexOf(k) !== -1) out = out.split(k).join(dict[k]);
+    var out = '';
+    var i = 0;
+    while (i < s.length) {
+      var matched = null;
+      for (var j = 0; j < keysByLen.length; j++) {
+        var k = keysByLen[j];
+        if (s.startsWith(k, i)) { matched = k; break; }
+      }
+      if (matched) {
+        out += dict[matched];
+        i += matched.length;
+      } else {
+        out += s[i];
+        i += 1;
+      }
     }
     return out;
+  }
+
+  // Idempotence across calls: remember what each text node / attribute
+  // was translated TO. If the current value is exactly that output,
+  // it is already translated — never translate it again. (Without
+  // this, the MutationObserver re-translated its own output and
+  // zh "第三人称" grew a new 第 on every pass.) A simulator writing
+  // fresh Japanese text differs from the cached output, so it is
+  // translated normally.
+  var nodeCache = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function translateTextNode(node) {
+    var cur = node.nodeValue;
+    if (nodeCache && nodeCache.get(node) === cur) return;
+    var t = translateText(cur);
+    if (nodeCache) nodeCache.set(node, t);
+    if (t !== cur) node.nodeValue = t;
+  }
+  var attrCache = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function translateAttr(el, attr) {
+    var v = el.getAttribute && el.getAttribute(attr);
+    if (!v) return;
+    var rec = attrCache ? attrCache.get(el) : null;
+    if (rec && rec[attr] === v) return;
+    var t = translateText(v);
+    if (attrCache) {
+      if (!rec) { rec = {}; attrCache.set(el, rec); }
+      rec[attr] = t;
+    }
+    if (t !== v) el.setAttribute(attr, t);
+  }
+  var lastTitleOut = null;
+  function translateTitle(doc) {
+    if (!doc.title || doc.title === lastTitleOut) return;
+    lastTitleOut = translateText(doc.title);
+    doc.title = lastTitleOut;
+    document.title = lastTitleOut;
   }
 
   function fixLink(a) {
@@ -80,8 +131,7 @@
   function translateRoot(root) {
     if (!root) return;
     if (root.nodeType === 3) {
-      var t = translateText(root.nodeValue);
-      if (t !== root.nodeValue) root.nodeValue = t;
+      translateTextNode(root);
       return;
     }
     if (root.nodeType !== 1) return;
@@ -103,15 +153,10 @@
     while ((n = walker.nextNode())) pending.push(n);
     pending.forEach(function (p) {
       if (p.nodeType === 3) {
-        var t2 = translateText(p.nodeValue);
-        if (t2 !== p.nodeValue) p.nodeValue = t2;
+        translateTextNode(p);
       } else if (p.nodeType === 1) {
         ['placeholder', 'title', 'aria-label', 'alt'].forEach(function (attr) {
-          var v = p.getAttribute && p.getAttribute(attr);
-          if (v) {
-            var t3 = translateText(v);
-            if (t3 !== v) p.setAttribute(attr, t3);
-          }
+          translateAttr(p, attr);
         });
         if (p.tagName === 'A') fixLink(p);
       }
@@ -139,10 +184,7 @@
           'button,label,select{overflow-wrap:anywhere}';
         doc.head.appendChild(st);
       }
-      if (doc.title) {
-        doc.title = translateText(doc.title);
-        document.title = doc.title;
-      }
+      translateTitle(doc);
       translateRoot(doc.body);
     } else if (doc.title) {
       document.title = doc.title;
@@ -200,7 +242,7 @@
             if (mu.type === 'characterData') translateRoot(mu.target);
             if (mu.addedNodes) mu.addedNodes.forEach(function (nd) { translateRoot(nd); });
           });
-          if (doc.title) document.title = translateText(doc.title);
+          translateTitle(doc);
         });
       });
       observer.observe(doc.body, { childList: true, subtree: true, characterData: true });

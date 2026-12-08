@@ -84,8 +84,15 @@
       if (!text) return;
       // Inside the translation wrapper the label is translated after
       // we compose the Japanese button text; that mutation must not
-      // overwrite the button with the translated name.
-      if (!/[぀-ヿ一-鿿]/.test(text)) return;
+      // overwrite the button with the translated name. Kanji alone is
+      // not proof of Japanese (zh label "第三人称视角"), so only
+      // compose from known Japanese label shapes: kana-bearing text,
+      // "〜の視点", or a trailing 三人称/一人称.
+      var japanese = /[぀-ヿ]/.test(text) ||
+        /の視点$/.test(text) ||
+        /(^|\s)(全体)?(三人称|一人称)$/.test(text) ||
+        text === '三人称視点';
+      if (!japanese) return;
       var name = text;
       if (text === '三人称視点') name = '全体三人称';
       var m = text.match(/^(.+?)\s*の視点$/);
