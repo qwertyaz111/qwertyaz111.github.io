@@ -32,6 +32,25 @@
     ['ru', '🇷🇺 Русский'],
     ['tr', '🇹🇷 Türkçe']
   ];
+  // Language carry-over, like the saved name/height: once a language
+  // is chosen it is kept in localStorage ('taikakusa-lang', written by
+  // the selector below and by the wrapper). Opening another simulator
+  // directly then goes to that language's landing page, whose visible
+  // page is the simulator itself — identical display and feel to the
+  // Japanese page. Choosing Japanese saves 'ja' and stops this.
+  // No saved choice: direct access stays Japanese as before.
+  // Loop-safe: landing/wrapper display runs inside an iframe, and
+  // this only fires on top-level direct access.
+  if (!inFrame) {
+    var savedLang = null;
+    try { savedLang = localStorage.getItem('taikakusa-lang'); } catch (e) {}
+    var known = LANGS.some(function (pair) { return pair[0] === savedLang; });
+    if (known && savedLang !== 'ja') {
+      window.location.replace('/' + savedLang + '/' + slug + '/' +
+        window.location.search + window.location.hash);
+      return;
+    }
+  }
   // Collapsed panel: hide the title/header too, leaving only a small
   // "設定を表示" pill (same style as the two-shot camera view).
   function setupPanel() {
