@@ -6,6 +6,7 @@
 <title>키 차이 시뮬레이터</title>
 <meta name="description" content="두 사람의 키를 입력하고 포옹, 벽쿵, 공주님 안기 같은 장면에서 키 차이와 체격 차이를 비교해 보세요.">
 <link rel="canonical" href="https://qwertyaz111.github.io/ko/">
+<!-- seo-hreflang:start -->
 <link rel="alternate" hreflang="ja" href="https://qwertyaz111.github.io/my-site-hub/">
 <link rel="alternate" hreflang="en" href="https://qwertyaz111.github.io/en/">
 <link rel="alternate" hreflang="ko" href="https://qwertyaz111.github.io/ko/">
@@ -23,6 +24,7 @@
 <link rel="alternate" hreflang="tr" href="https://qwertyaz111.github.io/tr/">
 <link rel="alternate" hreflang="th" href="https://qwertyaz111.github.io/th/">
 <link rel="alternate" hreflang="x-default" href="https://qwertyaz111.github.io/my-site-hub/">
+<!-- seo-hreflang:end -->
 <meta property="og:site_name" content="体格差シミュレーター">
 <meta property="og:title" content="키 차이 시뮬레이터">
 <meta property="og:description" content="두 사람의 키를 입력하고 포옹, 벽쿵, 공주님 안기 같은 장면에서 키 차이와 체격 차이를 비교해 보세요.">
@@ -33,71 +35,114 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{font-family:'Noto Sans JP','Helvetica Neue',Arial,sans-serif;background:#fdf6e3;color:#5c4b3a;margin:0;padding:14px 10px 48px;display:flex;flex-direction:column;align-items:center;min-height:100vh;-webkit-text-size-adjust:100%}
-header{text-align:center;max-width:640px;width:100%}
-h1{font-weight:700;font-size:clamp(1.15rem,5vw,1.6rem);line-height:1.25;margin:6px 0 8px;overflow-wrap:anywhere}
-.intro{font-size:.82rem;line-height:1.55;color:#7a6857;margin:0 auto 8px;max-width:560px}
-.note{font-size:.72rem;line-height:1.4;color:#8c7b6a;margin:0 auto 12px}
-.lang-nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:640px;margin:0 0 14px}
-.lang-nav a{font-size:.72rem;font-weight:700;color:#5c4b3a;background:#fff;border:1.5px solid rgba(255,204,51,.55);border-radius:999px;padding:5px 10px;text-decoration:none}
+body{font-family:'Noto Sans JP','Helvetica Neue',Arial,sans-serif;background:#fdf6e3;color:#5c4b3a;margin:0;padding:12px 10px 80px;display:flex;flex-direction:column;align-items:center;min-height:100vh;-webkit-text-size-adjust:100%}
+header{text-align:center;margin-bottom:8px;width:100%}
+.site-intro{font-size:.72rem;line-height:1.35;color:#8c7b6a;margin-top:5px}
+h1{font-weight:700;font-size:clamp(1rem,4.5vw,1.4rem);margin:0 auto;position:relative;display:inline-block;padding:0 22px;white-space:nowrap;z-index:1}
+h1::after{content:'♡';position:absolute;right:0;top:-3px;color:#f2a65a;font-size:.95rem;transform:rotate(12deg)}
+h1::before{content:'';position:absolute;bottom:2px;left:16px;right:16px;height:7px;background:#ffcc3359;border-radius:999px;z-index:-1}
+.info-container{position:relative;width:100%;max-width:600px;background:rgba(255,255,255,.88);border-radius:18px;padding:10px 12px 12px;margin-bottom:10px;border:1.5px solid rgba(255,204,51,.5);box-shadow:0 4px 12px rgba(230,170,60,.14);text-align:center}
+.info-container::before{content:'♡';position:absolute;left:10px;top:4px;color:#f6c177;font-size:.85rem}
+.info-container::after{content:'♡';position:absolute;right:10px;top:4px;color:#f6c177;font-size:.85rem}
+.rule-text{font-size:.72rem;line-height:1.35}
+.warning{color:#e67e22;font-weight:bold}
+.notice-text{margin-top:4px;font-size:.68rem;color:#8c7b6a;line-height:1.25}
+.link-row{margin-top:6px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.sns-link{color:#5c4b3a;text-decoration:none;font-size:.72rem;font-weight:700}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%;max-width:600px;margin-bottom:10px}
+.filter-btn{font-family:inherit;font-size:.72rem;font-weight:700;color:#5c4b3a;background:#ffffff;border:1.5px solid rgba(255,204,51,.45);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filter-btn.active{background:linear-gradient(135deg,#fff3cd,#ffcc33);border-color:#ffb347}
+.filter-btn.active::before{content:'♡ '}
+.container{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:600px;width:100%}
+.card{background:#ffffff;border-radius:18px;padding:8px;text-decoration:none;color:inherit;box-shadow:0 4px 12px rgba(230,170,60,.14);border:1.5px solid rgba(255,204,51,.5);display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 8px 18px #ffcc3366}
+.preview{width:100%;aspect-ratio:560/444;object-fit:cover;border-radius:13px;display:block;background:#fff;border:1px solid rgba(255,204,51,.35)}
+.placeholder{display:flex;align-items:center;justify-content:center;font-size:3rem;background:#fff3cd}
+.card-title{font-weight:700;font-size:.74rem;letter-spacing:-.02em;line-height:1.3;display:flex;align-items:center;gap:5px;min-height:2.6em}
+.icon{font-size:1.05rem;line-height:1;flex-shrink:0}
+.scroll-hint-banner{position:fixed;bottom:0;left:0;width:100%;background:linear-gradient(to top,#fdf6e3fa 75%,#fdf6e300);padding:14px 0 16px;text-align:center;pointer-events:none;z-index:100;transition:opacity .3s,transform .3s}
+.scroll-hint-banner.hidden{opacity:0;transform:translateY(20px)}
+.scroll-hint-content{display:inline-block;background:linear-gradient(135deg,#ffffff,#fff3cd);border:2px solid #ffcc33;color:#5c4b3a;font-weight:700;font-size:.8rem;padding:6px 16px;border-radius:999px;animation:bounce 1.6s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+h1{white-space:normal;line-height:1.3}
+.lang-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%;max-width:600px;margin-bottom:10px}
+.lang-nav a{font-size:.72rem;font-weight:700;color:#5c4b3a;background:#ffffff;border:1.5px solid rgba(255,204,51,.45);border-radius:999px;padding:5px 12px;text-decoration:none}
 .lang-nav a.current{background:linear-gradient(135deg,#fff3cd,#ffcc33);border-color:#ffb347}
-.container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:600px;width:100%}
-.card{background:#fff;border-radius:18px;padding:14px 12px;text-decoration:none;color:inherit;box-shadow:0 4px 12px rgba(230,170,60,.14);border:1.5px solid rgba(255,204,51,.5);display:flex;align-items:center;gap:8px;min-height:64px}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 18px #ffcc3366}
-.icon{font-size:1.25rem;line-height:1;flex-shrink:0}
-.card-title{font-weight:700;font-size:.8rem;line-height:1.35;overflow-wrap:anywhere}
-footer{margin-top:20px;font-size:.75rem}
-footer a{color:#5c4b3a;font-weight:700}
-@media (max-width:380px){.card{padding:12px 9px}.card-title{font-size:.74rem}}
+
 </style>
 </head>
 <body>
-<header>
-<h1>키 차이 시뮬레이터</h1>
-<p class="intro">두 사람의 키를 입력하면 장면마다 키 차이와 체격 차이를 비교할 수 있어요.</p>
-
+<header><h1>키 차이 시뮬레이터</h1><div class="site-intro">두 사람의 키를 입력하면 장면마다 키 차이와 체격 차이를 비교할 수 있어요.</div></header>
 <nav class="lang-nav" aria-label="Language"><a href="https://qwertyaz111.github.io/my-site-hub/" hreflang="ja">日本語</a><a href="https://qwertyaz111.github.io/en/" hreflang="en">English</a><a class="current" href="https://qwertyaz111.github.io/ko/" hreflang="ko">한국어</a><a href="https://qwertyaz111.github.io/zh-cn/" hreflang="zh-CN">简体中文</a><a href="https://qwertyaz111.github.io/zh-tw/" hreflang="zh-TW">繁體中文</a><a href="https://qwertyaz111.github.io/es/" hreflang="es">Español</a><a href="https://qwertyaz111.github.io/id/" hreflang="id">Bahasa Indonesia</a><a href="https://qwertyaz111.github.io/vi/" hreflang="vi">Tiếng Việt</a><a href="https://qwertyaz111.github.io/pt/" hreflang="pt">Português</a><a href="https://qwertyaz111.github.io/de/" hreflang="de">Deutsch</a><a href="https://qwertyaz111.github.io/fr/" hreflang="fr">Français</a><a href="https://qwertyaz111.github.io/it/" hreflang="it">Italiano</a><a href="https://qwertyaz111.github.io/ru/" hreflang="ru">Русский</a><a href="https://qwertyaz111.github.io/pl/" hreflang="pl">Polski</a><a href="https://qwertyaz111.github.io/tr/" hreflang="tr">Türkçe</a><a href="https://qwertyaz111.github.io/th/" hreflang="th">ไทย</a></nav>
-</header>
-<main class="container">
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=hand-size-comparison"><span class="icon" aria-hidden="true">✋</span><span class="card-title">손 크기 비교</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=foot-size-comparison"><span class="icon" aria-hidden="true">🦶</span><span class="card-title">발 크기 비교</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=eye-level-simulator"><span class="icon" aria-hidden="true">👀</span><span class="card-title">눈높이 차이 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=shared-shirt-simulator"><span class="icon" aria-hidden="true">👔</span><span class="card-title">남자친구 셔츠 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=stroll-date-simulator"><span class="icon" aria-hidden="true">👣</span><span class="card-title">함께 산책 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=kabedon-floor-simulator"><span class="icon" aria-hidden="true">💓</span><span class="card-title">바닥 벽쿵 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=3d-height-comparison"><span class="icon" aria-hidden="true">📏</span><span class="card-title">3D 키 비교</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=hug-simulator"><span class="icon" aria-hidden="true">🫂</span><span class="card-title">포옹 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=cuddling-simulator"><span class="icon" aria-hidden="true">💤</span><span class="card-title">함께 자기 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=couple-pic-simulator"><span class="icon" aria-hidden="true">🤳</span><span class="card-title">커플 사진 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=kiss-simulator"><span class="icon" aria-hidden="true">💋</span><span class="card-title">키스 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=aiaigasa-simulator"><span class="icon" aria-hidden="true">☔</span><span class="card-title">우산 함께 쓰기 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=photo-booth-simulator"><span class="icon" aria-hidden="true">📸</span><span class="card-title">포토부스 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=sitting-simulator"><span class="icon" aria-hidden="true">🪑</span><span class="card-title">함께 앉기 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=kabedon-simulator"><span class="icon" aria-hidden="true">🧱</span><span class="card-title">벽쿵 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=stay-at-home-date-simulator"><span class="icon" aria-hidden="true">🏠</span><span class="card-title">집 데이트 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=lap-pillow-simulator"><span class="icon" aria-hidden="true">🦵</span><span class="card-title">무릎베개 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=sharing-a-scarf-simulator"><span class="icon" aria-hidden="true">🧣</span><span class="card-title">목도리 함께 두르기 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=piggyback-simulator"><span class="icon" aria-hidden="true">🎒</span><span class="card-title">업어주기 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=put-to-bed-simulator"><span class="icon" aria-hidden="true">👶</span><span class="card-title">재워주기 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=bookshelf-simulator"><span class="icon" aria-hidden="true">📚</span><span class="card-title">책장 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=princess-carry-simulator"><span class="icon" aria-hidden="true">👸</span><span class="card-title">공주님 안기 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=leg-hold-simulator"><span class="icon" aria-hidden="true">🤲</span><span class="card-title">무릎에 앉기 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=hakozume-simulator"><span class="icon" aria-hidden="true">📦</span><span class="card-title">상자에 함께 들어가기 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=straddling-simulator"><span class="icon" aria-hidden="true">🏇</span><span class="card-title">걸터앉기 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=beddon-simulator"><span class="icon" aria-hidden="true">🛏</span><span class="card-title">침대 벽쿵 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=propose-simulator"><span class="icon" aria-hidden="true">💍</span><span class="card-title">프러포즈 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=piggyback-ride-simulator"><span class="icon" aria-hidden="true">🦒</span><span class="card-title">목말 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=auditory-simulator"><span class="icon" aria-hidden="true">🗣</span><span class="card-title">목소리 들리는 방식 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=handhold-simulator"><span class="icon" aria-hidden="true">🤝</span><span class="card-title">손잡기 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=cheek-cupping-simulator"><span class="icon" aria-hidden="true">🫪</span><span class="card-title">볼 감싸기 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=chin-lift-simulator"><span class="icon" aria-hidden="true">🤌</span><span class="card-title">턱 들기 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=koala-hug-simulator"><span class="icon" aria-hidden="true">🐨</span><span class="card-title">코알라 포옹 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=color-mat-game-simulator"><span class="icon" aria-hidden="true">🎨</span><span class="card-title">컬러 매트 게임 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=duet-simulator"><span class="icon" aria-hidden="true">🎵</span><span class="card-title">이중주 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=quartet-simulator"><span class="icon" aria-hidden="true">🎻</span><span class="card-title">사중주 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=suitcase-simulator"><span class="icon" aria-hidden="true">🧳</span><span class="card-title">캐리어 가방 시뮬레이터</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=club-activity-simulator"><span class="icon" aria-hidden="true">🏅</span><span class="card-title">동아리 활동 시뮬레이터</span></a>
-</main>
-<footer><a href="https://qwertyaz111.github.io/my-site-hub/" hreflang="ja">日本語</a></footer>
+<div class="info-container">
+<div class="rule-text">스크린샷 게시, 가공, 트레이싱 등은 자유롭게 즐겨 주세요.<br><span class="warning">※영리 목적이나 상업적 이용은 삼가 주세요.</span></div>
+<div class="notice-text">새로운 도구도 준비되는 대로 차례로 추가할 예정이에요.<br>의견이나 감상은 마시멜로 또는 DM으로 보내 주세요.</div>
+<div class="link-row"><a class="sns-link" href="https://x.com/qwertyaz111">𝕏 (구 Twitter)는 여기</a></div>
+</div>
+<div class="filter-row"><button class="filter-btn active" data-filter="all">전부</button><button class="filter-btn" data-filter="date">일상·데이트</button><button class="filter-btn" data-filter="music">음악</button><button class="filter-btn" data-filter="club">동아리·스포츠</button><button class="filter-btn" data-filter="tool">도구</button><button class="filter-btn" data-filter="game">게임</button></div>
+<div class="container">
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=hand-size-comparison"><img class="preview" data-thumb="hand-size-comparison" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="손 크기 비교"><div class="card-title"><span class="icon">✋</span>손 크기 비교</div></a>
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=foot-size-comparison"><img class="preview" data-thumb="foot-size-comparison" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="발 크기 비교"><div class="card-title"><span class="icon">🦶</span>발 크기 비교</div></a>
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=eye-level-simulator"><img class="preview" data-thumb="eye-level-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="눈높이 차이 시뮬레이터"><div class="card-title"><span class="icon">👀</span>눈높이 차이 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=shared-shirt-simulator"><img class="preview" data-thumb="shared-shirt-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="남자친구 셔츠 시뮬레이터"><div class="card-title"><span class="icon">👔</span>남자친구 셔츠 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=stroll-date-simulator"><img class="preview" data-thumb="stroll-date-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="함께 산책 시뮬레이터"><div class="card-title"><span class="icon">👣</span>함께 산책 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=kabedon-floor-simulator"><img class="preview" data-thumb="kabedon-floor-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="바닥 벽쿵 시뮬레이터"><div class="card-title"><span class="icon">💓</span>바닥 벽쿵 시뮬레이터</div></a>
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=3d-height-comparison"><img class="preview" data-thumb="3d-height-comparison" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="3D 키 비교"><div class="card-title"><span class="icon">📏</span>3D 키 비교</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=hug-simulator"><img class="preview" data-thumb="hug-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="포옹 시뮬레이터"><div class="card-title"><span class="icon">🫂</span>포옹 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=cuddling-simulator"><img class="preview" data-thumb="cuddling-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="함께 자기 시뮬레이터"><div class="card-title"><span class="icon">💤</span>함께 자기 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=couple-pic-simulator"><img class="preview" data-thumb="couple-pic-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="커플 사진 시뮬레이터"><div class="card-title"><span class="icon">🤳</span>커플 사진 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=kiss-simulator"><img class="preview" data-thumb="kiss-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="키스 시뮬레이터"><div class="card-title"><span class="icon">💋</span>키스 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=aiaigasa-simulator"><img class="preview" data-thumb="aiaigasa-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="우산 함께 쓰기 시뮬레이터"><div class="card-title"><span class="icon">☔</span>우산 함께 쓰기 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=photo-booth-simulator"><img class="preview" data-thumb="photo-booth-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="포토부스 시뮬레이터"><div class="card-title"><span class="icon">📸</span>포토부스 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=sitting-simulator"><img class="preview" data-thumb="sitting-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="함께 앉기 시뮬레이터"><div class="card-title"><span class="icon">🪑</span>함께 앉기 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=kabedon-simulator"><img class="preview" data-thumb="kabedon-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="벽쿵 시뮬레이터"><div class="card-title"><span class="icon">🧱</span>벽쿵 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=stay-at-home-date-simulator"><img class="preview" data-thumb="stay-at-home-date-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="집 데이트 시뮬레이터"><div class="card-title"><span class="icon">🏠</span>집 데이트 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=lap-pillow-simulator"><img class="preview" data-thumb="lap-pillow-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="무릎베개 시뮬레이터"><div class="card-title"><span class="icon">🦵</span>무릎베개 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=sharing-a-scarf-simulator"><img class="preview" data-thumb="sharing-a-scarf-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="목도리 함께 두르기 시뮬레이터"><div class="card-title"><span class="icon">🧣</span>목도리 함께 두르기 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=piggyback-simulator"><img class="preview" data-thumb="piggyback-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="업어주기 시뮬레이터"><div class="card-title"><span class="icon">🎒</span>업어주기 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=put-to-bed-simulator"><img class="preview" data-thumb="put-to-bed-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="재워주기 시뮬레이터"><div class="card-title"><span class="icon">👶</span>재워주기 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=bookshelf-simulator"><img class="preview" data-thumb="bookshelf-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="책장 시뮬레이터"><div class="card-title"><span class="icon">📚</span>책장 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=princess-carry-simulator"><img class="preview" data-thumb="princess-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="공주님 안기 시뮬레이터"><div class="card-title"><span class="icon">👸</span>공주님 안기 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=leg-hold-simulator"><img class="preview" data-thumb="leg-hold-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="무릎에 앉기 시뮬레이터"><div class="card-title"><span class="icon">🤲</span>무릎에 앉기 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=hakozume-simulator"><img class="preview" data-thumb="hakozume-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="상자에 함께 들어가기 시뮬레이터"><div class="card-title"><span class="icon">📦</span>상자에 함께 들어가기 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=straddling-simulator"><img class="preview" data-thumb="straddling-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="걸터앉기 시뮬레이터"><div class="card-title"><span class="icon">🏇</span>걸터앉기 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=beddon-simulator"><img class="preview" data-thumb="beddon-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="침대 벽쿵 시뮬레이터"><div class="card-title"><span class="icon">🛏</span>침대 벽쿵 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=propose-simulator"><img class="preview" data-thumb="propose-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="프러포즈 시뮬레이터"><div class="card-title"><span class="icon">💍</span>프러포즈 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=piggyback-ride-simulator"><img class="preview" data-thumb="piggyback-ride-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="목말 시뮬레이터"><div class="card-title"><span class="icon">🦒</span>목말 시뮬레이터</div></a>
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=auditory-simulator"><img class="preview" data-thumb="auditory-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="목소리 들리는 방식 시뮬레이터"><div class="card-title"><span class="icon">🗣</span>목소리 들리는 방식 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=handhold-simulator"><img class="preview" data-thumb="handhold-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="손잡기 시뮬레이터"><div class="card-title"><span class="icon">🤝</span>손잡기 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=cheek-cupping-simulator"><img class="preview" data-thumb="cheek-cupping-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="볼 감싸기 시뮬레이터"><div class="card-title"><span class="icon">🫪</span>볼 감싸기 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=chin-lift-simulator"><img class="preview" data-thumb="chin-lift-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="턱 들기 시뮬레이터"><div class="card-title"><span class="icon">🤌</span>턱 들기 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=koala-hug-simulator"><img class="preview" data-thumb="koala-hug-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="코알라 포옹 시뮬레이터"><div class="card-title"><span class="icon">🐨</span>코알라 포옹 시뮬레이터</div></a>
+<a class="card" data-genre="game" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=color-mat-game-simulator"><img class="preview" data-thumb="color-mat-game-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="컬러 매트 게임 시뮬레이터"><div class="card-title"><span class="icon">🎨</span>컬러 매트 게임 시뮬레이터</div></a>
+<a class="card" data-genre="music" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=duet-simulator"><img class="preview" data-thumb="duet-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="이중주 시뮬레이터"><div class="card-title"><span class="icon">🎵</span>이중주 시뮬레이터</div></a>
+<a class="card" data-genre="music" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=quartet-simulator"><img class="preview" data-thumb="quartet-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="사중주 시뮬레이터"><div class="card-title"><span class="icon">🎻</span>사중주 시뮬레이터</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=suitcase-simulator"><img class="preview" data-thumb="suitcase-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="캐리어 가방 시뮬레이터"><div class="card-title"><span class="icon">🧳</span>캐리어 가방 시뮬레이터</div></a>
+<a class="card" data-genre="club" href="https://qwertyaz111.github.io/simulator/?lang=ko&amp;target=club-activity-simulator"><img class="preview" data-thumb="club-activity-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="동아리 활동 시뮬레이터"><div class="card-title"><span class="icon">🏅</span>동아리 활동 시뮬레이터</div></a>
+</div>
+<div class="scroll-hint-banner" id="scrollHint"><span class="scroll-hint-content">👇 아래에도 시뮬레이터가 더 있어요!</span></div>
+<script>
+document.querySelectorAll('.filter-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    var f=btn.dataset.filter;
+    document.querySelectorAll('.card').forEach(function(card){
+      card.style.display=(f==='all'||card.dataset.genre===f)?'':'none';
+    });
+    requestAnimationFrame(updateHint);
+  });
+});
+var hint=document.getElementById('scrollHint');
+function updateHint(){
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  if(max<=50||window.scrollY>=max-50){hint.classList.add('hidden');}
+  else{hint.classList.remove('hidden');}
+}
+window.addEventListener('scroll',updateHint,{passive:true});
+window.addEventListener('resize',updateHint);
+updateHint();
+</script>
+<script src="/thumbs.js"></script>
 </body>
 </html>

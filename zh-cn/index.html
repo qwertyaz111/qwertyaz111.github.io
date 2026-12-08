@@ -6,6 +6,7 @@
 <title>身高差模拟器</title>
 <meta name="description" content="输入两个人的身高，在拥抱、壁咚、公主抱等场景中比较身高差和体型差。">
 <link rel="canonical" href="https://qwertyaz111.github.io/zh-cn/">
+<!-- seo-hreflang:start -->
 <link rel="alternate" hreflang="ja" href="https://qwertyaz111.github.io/my-site-hub/">
 <link rel="alternate" hreflang="en" href="https://qwertyaz111.github.io/en/">
 <link rel="alternate" hreflang="ko" href="https://qwertyaz111.github.io/ko/">
@@ -23,6 +24,7 @@
 <link rel="alternate" hreflang="tr" href="https://qwertyaz111.github.io/tr/">
 <link rel="alternate" hreflang="th" href="https://qwertyaz111.github.io/th/">
 <link rel="alternate" hreflang="x-default" href="https://qwertyaz111.github.io/my-site-hub/">
+<!-- seo-hreflang:end -->
 <meta property="og:site_name" content="体格差シミュレーター">
 <meta property="og:title" content="身高差模拟器">
 <meta property="og:description" content="输入两个人的身高，在拥抱、壁咚、公主抱等场景中比较身高差和体型差。">
@@ -33,71 +35,114 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{font-family:'Noto Sans JP','Helvetica Neue',Arial,sans-serif;background:#fdf6e3;color:#5c4b3a;margin:0;padding:14px 10px 48px;display:flex;flex-direction:column;align-items:center;min-height:100vh;-webkit-text-size-adjust:100%}
-header{text-align:center;max-width:640px;width:100%}
-h1{font-weight:700;font-size:clamp(1.15rem,5vw,1.6rem);line-height:1.25;margin:6px 0 8px;overflow-wrap:anywhere}
-.intro{font-size:.82rem;line-height:1.55;color:#7a6857;margin:0 auto 8px;max-width:560px}
-.note{font-size:.72rem;line-height:1.4;color:#8c7b6a;margin:0 auto 12px}
-.lang-nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:640px;margin:0 0 14px}
-.lang-nav a{font-size:.72rem;font-weight:700;color:#5c4b3a;background:#fff;border:1.5px solid rgba(255,204,51,.55);border-radius:999px;padding:5px 10px;text-decoration:none}
+body{font-family:'Noto Sans JP','Helvetica Neue',Arial,sans-serif;background:#fdf6e3;color:#5c4b3a;margin:0;padding:12px 10px 80px;display:flex;flex-direction:column;align-items:center;min-height:100vh;-webkit-text-size-adjust:100%}
+header{text-align:center;margin-bottom:8px;width:100%}
+.site-intro{font-size:.72rem;line-height:1.35;color:#8c7b6a;margin-top:5px}
+h1{font-weight:700;font-size:clamp(1rem,4.5vw,1.4rem);margin:0 auto;position:relative;display:inline-block;padding:0 22px;white-space:nowrap;z-index:1}
+h1::after{content:'♡';position:absolute;right:0;top:-3px;color:#f2a65a;font-size:.95rem;transform:rotate(12deg)}
+h1::before{content:'';position:absolute;bottom:2px;left:16px;right:16px;height:7px;background:#ffcc3359;border-radius:999px;z-index:-1}
+.info-container{position:relative;width:100%;max-width:600px;background:rgba(255,255,255,.88);border-radius:18px;padding:10px 12px 12px;margin-bottom:10px;border:1.5px solid rgba(255,204,51,.5);box-shadow:0 4px 12px rgba(230,170,60,.14);text-align:center}
+.info-container::before{content:'♡';position:absolute;left:10px;top:4px;color:#f6c177;font-size:.85rem}
+.info-container::after{content:'♡';position:absolute;right:10px;top:4px;color:#f6c177;font-size:.85rem}
+.rule-text{font-size:.72rem;line-height:1.35}
+.warning{color:#e67e22;font-weight:bold}
+.notice-text{margin-top:4px;font-size:.68rem;color:#8c7b6a;line-height:1.25}
+.link-row{margin-top:6px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.sns-link{color:#5c4b3a;text-decoration:none;font-size:.72rem;font-weight:700}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%;max-width:600px;margin-bottom:10px}
+.filter-btn{font-family:inherit;font-size:.72rem;font-weight:700;color:#5c4b3a;background:#ffffff;border:1.5px solid rgba(255,204,51,.45);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filter-btn.active{background:linear-gradient(135deg,#fff3cd,#ffcc33);border-color:#ffb347}
+.filter-btn.active::before{content:'♡ '}
+.container{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:600px;width:100%}
+.card{background:#ffffff;border-radius:18px;padding:8px;text-decoration:none;color:inherit;box-shadow:0 4px 12px rgba(230,170,60,.14);border:1.5px solid rgba(255,204,51,.5);display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 8px 18px #ffcc3366}
+.preview{width:100%;aspect-ratio:560/444;object-fit:cover;border-radius:13px;display:block;background:#fff;border:1px solid rgba(255,204,51,.35)}
+.placeholder{display:flex;align-items:center;justify-content:center;font-size:3rem;background:#fff3cd}
+.card-title{font-weight:700;font-size:.74rem;letter-spacing:-.02em;line-height:1.3;display:flex;align-items:center;gap:5px;min-height:2.6em}
+.icon{font-size:1.05rem;line-height:1;flex-shrink:0}
+.scroll-hint-banner{position:fixed;bottom:0;left:0;width:100%;background:linear-gradient(to top,#fdf6e3fa 75%,#fdf6e300);padding:14px 0 16px;text-align:center;pointer-events:none;z-index:100;transition:opacity .3s,transform .3s}
+.scroll-hint-banner.hidden{opacity:0;transform:translateY(20px)}
+.scroll-hint-content{display:inline-block;background:linear-gradient(135deg,#ffffff,#fff3cd);border:2px solid #ffcc33;color:#5c4b3a;font-weight:700;font-size:.8rem;padding:6px 16px;border-radius:999px;animation:bounce 1.6s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+h1{white-space:normal;line-height:1.3}
+.lang-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%;max-width:600px;margin-bottom:10px}
+.lang-nav a{font-size:.72rem;font-weight:700;color:#5c4b3a;background:#ffffff;border:1.5px solid rgba(255,204,51,.45);border-radius:999px;padding:5px 12px;text-decoration:none}
 .lang-nav a.current{background:linear-gradient(135deg,#fff3cd,#ffcc33);border-color:#ffb347}
-.container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:600px;width:100%}
-.card{background:#fff;border-radius:18px;padding:14px 12px;text-decoration:none;color:inherit;box-shadow:0 4px 12px rgba(230,170,60,.14);border:1.5px solid rgba(255,204,51,.5);display:flex;align-items:center;gap:8px;min-height:64px}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 18px #ffcc3366}
-.icon{font-size:1.25rem;line-height:1;flex-shrink:0}
-.card-title{font-weight:700;font-size:.8rem;line-height:1.35;overflow-wrap:anywhere}
-footer{margin-top:20px;font-size:.75rem}
-footer a{color:#5c4b3a;font-weight:700}
-@media (max-width:380px){.card{padding:12px 9px}.card-title{font-size:.74rem}}
+
 </style>
 </head>
 <body>
-<header>
-<h1>身高差模拟器</h1>
-<p class="intro">输入两个人的身高，就能在不同场景中比较身高差和体型差。</p>
-
+<header><h1>身高差模拟器</h1><div class="site-intro">输入两个人的身高，就能在不同场景中比较身高差和体型差。</div></header>
 <nav class="lang-nav" aria-label="Language"><a href="https://qwertyaz111.github.io/my-site-hub/" hreflang="ja">日本語</a><a href="https://qwertyaz111.github.io/en/" hreflang="en">English</a><a href="https://qwertyaz111.github.io/ko/" hreflang="ko">한국어</a><a class="current" href="https://qwertyaz111.github.io/zh-cn/" hreflang="zh-CN">简体中文</a><a href="https://qwertyaz111.github.io/zh-tw/" hreflang="zh-TW">繁體中文</a><a href="https://qwertyaz111.github.io/es/" hreflang="es">Español</a><a href="https://qwertyaz111.github.io/id/" hreflang="id">Bahasa Indonesia</a><a href="https://qwertyaz111.github.io/vi/" hreflang="vi">Tiếng Việt</a><a href="https://qwertyaz111.github.io/pt/" hreflang="pt">Português</a><a href="https://qwertyaz111.github.io/de/" hreflang="de">Deutsch</a><a href="https://qwertyaz111.github.io/fr/" hreflang="fr">Français</a><a href="https://qwertyaz111.github.io/it/" hreflang="it">Italiano</a><a href="https://qwertyaz111.github.io/ru/" hreflang="ru">Русский</a><a href="https://qwertyaz111.github.io/pl/" hreflang="pl">Polski</a><a href="https://qwertyaz111.github.io/tr/" hreflang="tr">Türkçe</a><a href="https://qwertyaz111.github.io/th/" hreflang="th">ไทย</a></nav>
-</header>
-<main class="container">
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=hand-size-comparison"><span class="icon" aria-hidden="true">✋</span><span class="card-title">手掌大小比较</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=foot-size-comparison"><span class="icon" aria-hidden="true">🦶</span><span class="card-title">脚掌大小比较</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=eye-level-simulator"><span class="icon" aria-hidden="true">👀</span><span class="card-title">视线高度差模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=shared-shirt-simulator"><span class="icon" aria-hidden="true">👔</span><span class="card-title">男友衬衫模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=stroll-date-simulator"><span class="icon" aria-hidden="true">👣</span><span class="card-title">一起散步模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=kabedon-floor-simulator"><span class="icon" aria-hidden="true">💓</span><span class="card-title">地板壁咚模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=3d-height-comparison"><span class="icon" aria-hidden="true">📏</span><span class="card-title">3D身高比较</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=hug-simulator"><span class="icon" aria-hidden="true">🫂</span><span class="card-title">拥抱模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=cuddling-simulator"><span class="icon" aria-hidden="true">💤</span><span class="card-title">同床依偎模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=couple-pic-simulator"><span class="icon" aria-hidden="true">🤳</span><span class="card-title">双人合照模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=kiss-simulator"><span class="icon" aria-hidden="true">💋</span><span class="card-title">接吻模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=aiaigasa-simulator"><span class="icon" aria-hidden="true">☔</span><span class="card-title">共撑一把伞模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=photo-booth-simulator"><span class="icon" aria-hidden="true">📸</span><span class="card-title">拍照亭模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=sitting-simulator"><span class="icon" aria-hidden="true">🪑</span><span class="card-title">并排坐模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=kabedon-simulator"><span class="icon" aria-hidden="true">🧱</span><span class="card-title">壁咚模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=stay-at-home-date-simulator"><span class="icon" aria-hidden="true">🏠</span><span class="card-title">在家约会模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=lap-pillow-simulator"><span class="icon" aria-hidden="true">🦵</span><span class="card-title">膝枕模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=sharing-a-scarf-simulator"><span class="icon" aria-hidden="true">🧣</span><span class="card-title">共围一条围巾模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=piggyback-simulator"><span class="icon" aria-hidden="true">🎒</span><span class="card-title">背人模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=put-to-bed-simulator"><span class="icon" aria-hidden="true">👶</span><span class="card-title">哄睡模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=bookshelf-simulator"><span class="icon" aria-hidden="true">📚</span><span class="card-title">书架模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=princess-carry-simulator"><span class="icon" aria-hidden="true">👸</span><span class="card-title">公主抱模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=leg-hold-simulator"><span class="icon" aria-hidden="true">🤲</span><span class="card-title">坐在腿上模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=hakozume-simulator"><span class="icon" aria-hidden="true">📦</span><span class="card-title">一起装进箱子模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=straddling-simulator"><span class="icon" aria-hidden="true">🏇</span><span class="card-title">跨坐模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=beddon-simulator"><span class="icon" aria-hidden="true">🛏</span><span class="card-title">床上壁咚模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=propose-simulator"><span class="icon" aria-hidden="true">💍</span><span class="card-title">求婚模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=piggyback-ride-simulator"><span class="icon" aria-hidden="true">🦒</span><span class="card-title">骑肩模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=auditory-simulator"><span class="icon" aria-hidden="true">🗣</span><span class="card-title">声音听感模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=handhold-simulator"><span class="icon" aria-hidden="true">🤝</span><span class="card-title">牵手模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=cheek-cupping-simulator"><span class="icon" aria-hidden="true">🫪</span><span class="card-title">捧脸颊模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=chin-lift-simulator"><span class="icon" aria-hidden="true">🤌</span><span class="card-title">抬下巴模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=koala-hug-simulator"><span class="icon" aria-hidden="true">🐨</span><span class="card-title">考拉抱模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=color-mat-game-simulator"><span class="icon" aria-hidden="true">🎨</span><span class="card-title">彩色垫游戏模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=duet-simulator"><span class="icon" aria-hidden="true">🎵</span><span class="card-title">二重奏模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=quartet-simulator"><span class="icon" aria-hidden="true">🎻</span><span class="card-title">四重奏模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=suitcase-simulator"><span class="icon" aria-hidden="true">🧳</span><span class="card-title">行李箱模拟器</span></a>
-<a class="card" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=club-activity-simulator"><span class="icon" aria-hidden="true">🏅</span><span class="card-title">社团活动模拟器</span></a>
-</main>
-<footer><a href="https://qwertyaz111.github.io/my-site-hub/" hreflang="ja">日本語</a></footer>
+<div class="info-container">
+<div class="rule-text">欢迎自由发布截图、加工和描图等。<br><span class="warning">※请勿用于盈利目的或商业用途。</span></div>
+<div class="notice-text">新工具准备好后也会陆续添加。<br>意见和感想请通过 Marshmallow 或私信发送。</div>
+<div class="link-row"><a class="sns-link" href="https://x.com/qwertyaz111">𝕏（原 Twitter）在这里</a></div>
+</div>
+<div class="filter-row"><button class="filter-btn active" data-filter="all">全部</button><button class="filter-btn" data-filter="date">日常·约会</button><button class="filter-btn" data-filter="music">音乐</button><button class="filter-btn" data-filter="club">社团·运动</button><button class="filter-btn" data-filter="tool">工具</button><button class="filter-btn" data-filter="game">游戏</button></div>
+<div class="container">
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=hand-size-comparison"><img class="preview" data-thumb="hand-size-comparison" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="手掌大小比较"><div class="card-title"><span class="icon">✋</span>手掌大小比较</div></a>
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=foot-size-comparison"><img class="preview" data-thumb="foot-size-comparison" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="脚掌大小比较"><div class="card-title"><span class="icon">🦶</span>脚掌大小比较</div></a>
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=eye-level-simulator"><img class="preview" data-thumb="eye-level-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="视线高度差模拟器"><div class="card-title"><span class="icon">👀</span>视线高度差模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=shared-shirt-simulator"><img class="preview" data-thumb="shared-shirt-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="男友衬衫模拟器"><div class="card-title"><span class="icon">👔</span>男友衬衫模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=stroll-date-simulator"><img class="preview" data-thumb="stroll-date-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="一起散步模拟器"><div class="card-title"><span class="icon">👣</span>一起散步模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=kabedon-floor-simulator"><img class="preview" data-thumb="kabedon-floor-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="地板壁咚模拟器"><div class="card-title"><span class="icon">💓</span>地板壁咚模拟器</div></a>
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=3d-height-comparison"><img class="preview" data-thumb="3d-height-comparison" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="3D身高比较"><div class="card-title"><span class="icon">📏</span>3D身高比较</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=hug-simulator"><img class="preview" data-thumb="hug-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="拥抱模拟器"><div class="card-title"><span class="icon">🫂</span>拥抱模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=cuddling-simulator"><img class="preview" data-thumb="cuddling-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="同床依偎模拟器"><div class="card-title"><span class="icon">💤</span>同床依偎模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=couple-pic-simulator"><img class="preview" data-thumb="couple-pic-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="双人合照模拟器"><div class="card-title"><span class="icon">🤳</span>双人合照模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=kiss-simulator"><img class="preview" data-thumb="kiss-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="接吻模拟器"><div class="card-title"><span class="icon">💋</span>接吻模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=aiaigasa-simulator"><img class="preview" data-thumb="aiaigasa-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="共撑一把伞模拟器"><div class="card-title"><span class="icon">☔</span>共撑一把伞模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=photo-booth-simulator"><img class="preview" data-thumb="photo-booth-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="拍照亭模拟器"><div class="card-title"><span class="icon">📸</span>拍照亭模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=sitting-simulator"><img class="preview" data-thumb="sitting-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="并排坐模拟器"><div class="card-title"><span class="icon">🪑</span>并排坐模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=kabedon-simulator"><img class="preview" data-thumb="kabedon-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="壁咚模拟器"><div class="card-title"><span class="icon">🧱</span>壁咚模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=stay-at-home-date-simulator"><img class="preview" data-thumb="stay-at-home-date-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="在家约会模拟器"><div class="card-title"><span class="icon">🏠</span>在家约会模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=lap-pillow-simulator"><img class="preview" data-thumb="lap-pillow-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="膝枕模拟器"><div class="card-title"><span class="icon">🦵</span>膝枕模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=sharing-a-scarf-simulator"><img class="preview" data-thumb="sharing-a-scarf-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="共围一条围巾模拟器"><div class="card-title"><span class="icon">🧣</span>共围一条围巾模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=piggyback-simulator"><img class="preview" data-thumb="piggyback-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="背人模拟器"><div class="card-title"><span class="icon">🎒</span>背人模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=put-to-bed-simulator"><img class="preview" data-thumb="put-to-bed-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="哄睡模拟器"><div class="card-title"><span class="icon">👶</span>哄睡模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=bookshelf-simulator"><img class="preview" data-thumb="bookshelf-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="书架模拟器"><div class="card-title"><span class="icon">📚</span>书架模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=princess-carry-simulator"><img class="preview" data-thumb="princess-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="公主抱模拟器"><div class="card-title"><span class="icon">👸</span>公主抱模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=leg-hold-simulator"><img class="preview" data-thumb="leg-hold-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="坐在腿上模拟器"><div class="card-title"><span class="icon">🤲</span>坐在腿上模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=hakozume-simulator"><img class="preview" data-thumb="hakozume-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="一起装进箱子模拟器"><div class="card-title"><span class="icon">📦</span>一起装进箱子模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=straddling-simulator"><img class="preview" data-thumb="straddling-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="跨坐模拟器"><div class="card-title"><span class="icon">🏇</span>跨坐模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=beddon-simulator"><img class="preview" data-thumb="beddon-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="床上壁咚模拟器"><div class="card-title"><span class="icon">🛏</span>床上壁咚模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=propose-simulator"><img class="preview" data-thumb="propose-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="求婚模拟器"><div class="card-title"><span class="icon">💍</span>求婚模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=piggyback-ride-simulator"><img class="preview" data-thumb="piggyback-ride-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="骑肩模拟器"><div class="card-title"><span class="icon">🦒</span>骑肩模拟器</div></a>
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=auditory-simulator"><img class="preview" data-thumb="auditory-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="声音听感模拟器"><div class="card-title"><span class="icon">🗣</span>声音听感模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=handhold-simulator"><img class="preview" data-thumb="handhold-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="牵手模拟器"><div class="card-title"><span class="icon">🤝</span>牵手模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=cheek-cupping-simulator"><img class="preview" data-thumb="cheek-cupping-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="捧脸颊模拟器"><div class="card-title"><span class="icon">🫪</span>捧脸颊模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=chin-lift-simulator"><img class="preview" data-thumb="chin-lift-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="抬下巴模拟器"><div class="card-title"><span class="icon">🤌</span>抬下巴模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=koala-hug-simulator"><img class="preview" data-thumb="koala-hug-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="考拉抱模拟器"><div class="card-title"><span class="icon">🐨</span>考拉抱模拟器</div></a>
+<a class="card" data-genre="game" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=color-mat-game-simulator"><img class="preview" data-thumb="color-mat-game-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="彩色垫游戏模拟器"><div class="card-title"><span class="icon">🎨</span>彩色垫游戏模拟器</div></a>
+<a class="card" data-genre="music" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=duet-simulator"><img class="preview" data-thumb="duet-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="二重奏模拟器"><div class="card-title"><span class="icon">🎵</span>二重奏模拟器</div></a>
+<a class="card" data-genre="music" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=quartet-simulator"><img class="preview" data-thumb="quartet-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="四重奏模拟器"><div class="card-title"><span class="icon">🎻</span>四重奏模拟器</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=suitcase-simulator"><img class="preview" data-thumb="suitcase-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="行李箱模拟器"><div class="card-title"><span class="icon">🧳</span>行李箱模拟器</div></a>
+<a class="card" data-genre="club" href="https://qwertyaz111.github.io/simulator/?lang=zh-cn&amp;target=club-activity-simulator"><img class="preview" data-thumb="club-activity-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="社团活动模拟器"><div class="card-title"><span class="icon">🏅</span>社团活动模拟器</div></a>
+</div>
+<div class="scroll-hint-banner" id="scrollHint"><span class="scroll-hint-content">👇 下面还有更多模拟器！</span></div>
+<script>
+document.querySelectorAll('.filter-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    var f=btn.dataset.filter;
+    document.querySelectorAll('.card').forEach(function(card){
+      card.style.display=(f==='all'||card.dataset.genre===f)?'':'none';
+    });
+    requestAnimationFrame(updateHint);
+  });
+});
+var hint=document.getElementById('scrollHint');
+function updateHint(){
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  if(max<=50||window.scrollY>=max-50){hint.classList.add('hidden');}
+  else{hint.classList.remove('hidden');}
+}
+window.addEventListener('scroll',updateHint,{passive:true});
+window.addEventListener('resize',updateHint);
+updateHint();
+</script>
+<script src="/thumbs.js"></script>
 </body>
 </html>
