@@ -66,8 +66,69 @@
     new MutationObserver(sync).observe(toggle,
       { childList: true, characterData: true, subtree: true });
   }
+  // View label (bottom-right pill): tapping it cycles the viewpoint,
+  // same as the "視点を切り替える" button in the panel. A "↻" prefix
+  // shows it is tappable. Applies inside the wrapper iframe too.
+  function setupViewLabel() {
+    var label = document.getElementById('view-label');
+    if (!label || label.dataset.taikakusaViewTap) return;
+    var btn = document.querySelector('button[onclick*="switchView"]');
+    if (!btn && typeof window.switchView !== 'function') return;
+    label.dataset.taikakusaViewTap = '1';
+    label.style.pointerEvents = 'auto';
+    label.style.cursor = 'pointer';
+    label.style.userSelect = 'none';
+    label.style.webkitUserSelect = 'none';
+    label.style.webkitTapHighlightColor = 'transparent';
+    label.setAttribute('role', 'button');
+    label.setAttribute('tabindex', '0');
+    var ensureIcon = function () {
+      if (label.querySelector('[data-taikakusa-view-icon]')) return;
+      var icon = document.createElement('span');
+      icon.setAttribute('data-taikakusa-view-icon', '1');
+      icon.textContent = '↻ ';
+      label.insertBefore(icon, label.firstChild);
+    };
+    ensureIcon();
+    new MutationObserver(ensureIcon).observe(label,
+      { childList: true, characterData: true, subtree: true });
+    var advance = function () {
+      if (btn) btn.click();
+      else window.switchView();
+    };
+    var startX = 0, startY = 0, startT = 0, tracking = false;
+    label.addEventListener('pointerdown', function (e) {
+      tracking = true;
+      startX = e.clientX; startY = e.clientY; startT = Date.now();
+      e.stopPropagation();
+    });
+    label.addEventListener('pointerup', function (e) {
+      e.stopPropagation();
+      if (!tracking) return;
+      tracking = false;
+      var dx = e.clientX - startX, dy = e.clientY - startY;
+      if (dx * dx + dy * dy <= 100 && Date.now() - startT < 600) advance();
+    });
+    label.addEventListener('pointercancel', function (e) {
+      tracking = false;
+      e.stopPropagation();
+    });
+    // Keep drags starting on the label from rotating the camera.
+    ['mousedown', 'touchstart', 'touchmove'].forEach(function (type) {
+      label.addEventListener(type, function (e) { e.stopPropagation(); },
+        { passive: true });
+    });
+    label.addEventListener('click', function (e) { e.stopPropagation(); });
+    label.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        advance();
+      }
+    });
+  }
   function mount() {
     setupPanel();
+    setupViewLabel();
     if (inFrame) return;
     if (!document.body || document.getElementById('taikakusa-lang-select')) return;
     var select = document.createElement('select');
@@ -92,11 +153,22 @@
     });
     // Place the selector beside the description text. Panel simulators
     // use .app-description inside #ui-content (hidden when the panel is
-    // collapsed); page-style tools use .description.
+    // collapsed). Page-style tools (hand/foot/shared-shirt) instead get
+    // it just above-right of the title, for balance.
     var desc = document.querySelector('#ui-content .app-description') ||
-      document.querySelector('.app-description') ||
-      document.querySelector('.description');
-    if (desc && desc.parentNode) {
+      document.querySelector('.app-description');
+    var pageDesc = !desc && document.querySelector('.description');
+    var pageTitle = pageDesc && document.querySelector('h1');
+    if (pageTitle && pageTitle.parentNode) {
+      var head = document.createElement('div');
+      head.style.cssText = 'position:relative;padding-top:22px';
+      pageTitle.parentNode.insertBefore(head, pageTitle);
+      head.appendChild(pageTitle);
+      select.style.position = 'absolute';
+      select.style.top = '-8px';
+      select.style.right = '0';
+      head.appendChild(select);
+    } else if (desc && desc.parentNode) {
       var row = document.createElement('div');
       row.style.cssText = 'display:flex;align-items:flex-start;gap:8px';
       desc.parentNode.insertBefore(row, desc);
