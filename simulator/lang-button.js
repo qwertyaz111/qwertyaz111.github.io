@@ -168,6 +168,18 @@
       }
     }
   }
+  // Language landing pages (/<lang>/<slug>/) carry their own selector
+  // in the page header and embed the wrapper in an iframe; showing the
+  // in-page selector too would duplicate it. Detect that embedding via
+  // the top page path (same origin) and skip creating ours there.
+  // Direct access and the top-level wrapper keep the in-page selector.
+  function inLanding() {
+    if (!inFrame) return false;
+    try {
+      return /^\/(en|ko|zh-cn|zh-tw|id|vi|th|es|pt|de|fr|it|sv|no|da|fi|pl|ru|tr)\/[a-z0-9][a-z0-9-]*\/?$/
+        .test(window.top.location.pathname);
+    } catch (e) { return false; }
+  }
   function currentLang() {
     var lang = null;
     if (inFrame) {
@@ -187,6 +199,7 @@
     setupPanel();
     setupViewLabel();
     setupHubLink();
+    if (inLanding()) return;
     if (!document.body || document.getElementById('taikakusa-lang-select')) return;
     var select = document.createElement('select');
     select.id = 'taikakusa-lang-select';

@@ -41,6 +41,17 @@
       window.location.href = u.toString();
     });
   }
+  // When this wrapper itself is embedded in a language landing page
+  // (/<lang>/<slug>/), that page already shows a selector in its
+  // header, and the simulator's in-page selector is suppressed
+  // (lang-button.js). The fixed fallback selector must stay hidden
+  // there too, or the duplication just moves.
+  var inLanding = false;
+  try {
+    inLanding = window.top !== window.self &&
+      /^\/(en|ko|zh-cn|zh-tw|id|vi|th|es|pt|de|fr|it|sv|no|da|fi|pl|ru|tr)\/[a-z0-9][a-z0-9-]*\/?$/
+        .test(window.top.location.pathname);
+  } catch (e) { /* cross-origin top: treat as not landing */ }
   var target = params.get('target') || '';
   var frame = document.getElementById('sim-frame');
   if (!/^[a-z0-9][a-z0-9-]*$/.test(target)) {
@@ -172,7 +183,8 @@
     // the wrapper's fixed selector.
     if (select) {
       select.style.display =
-        doc.getElementById('taikakusa-lang-select') ? 'none' : 'block';
+        (inLanding || doc.getElementById('taikakusa-lang-select'))
+          ? 'none' : 'block';
     }
     if (dict) {
       doc.documentElement.lang = lang;
