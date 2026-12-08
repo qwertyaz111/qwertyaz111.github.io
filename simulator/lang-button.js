@@ -168,21 +168,21 @@
       }
     }
   }
-  // Language landing pages (/<lang>/<slug>/) carry their own selector
-  // in the page header and embed the wrapper in an iframe; showing the
-  // in-page selector too would duplicate it. Detect that embedding via
-  // the top page path (same origin) and skip creating ours there.
-  // Direct access and the top-level wrapper keep the in-page selector.
-  function inLanding() {
-    if (!inFrame) return false;
+  // Language landing pages (/<lang>/<slug>/) show no visible header of
+  // their own; the simulator itself is the visible page, exactly like
+  // direct access. So the in-page selector beside the description is
+  // shown there too, with the language taken from the landing URL.
+  function landingLang() {
+    if (!inFrame) return null;
     try {
-      return /^\/(en|ko|zh-cn|zh-tw|id|vi|th|es|pt|de|fr|it|sv|no|da|fi|pl|ru|tr)\/[a-z0-9][a-z0-9-]*\/?$/
-        .test(window.top.location.pathname);
-    } catch (e) { return false; }
+      var m = window.top.location.pathname.match(
+        /^\/(en|ko|zh-cn|zh-tw|id|vi|th|es|pt|de|fr|it|sv|no|da|fi|pl|ru|tr)\/[a-z0-9][a-z0-9-]*\/?$/);
+      return m ? m[1] : null;
+    } catch (e) { return null; }
   }
   function currentLang() {
-    var lang = null;
-    if (inFrame) {
+    var lang = landingLang();
+    if (!lang && inFrame) {
       try {
         lang = new URLSearchParams(window.top.location.search).get('lang');
       } catch (e) {}
@@ -199,7 +199,6 @@
     setupPanel();
     setupViewLabel();
     setupHubLink();
-    if (inLanding()) return;
     if (!document.body || document.getElementById('taikakusa-lang-select')) return;
     var select = document.createElement('select');
     select.id = 'taikakusa-lang-select';
@@ -219,8 +218,10 @@
       try { localStorage.setItem('taikakusa-lang', select.value); } catch (e) {}
       var dest = select.value === 'ja'
         ? '/' + slug + '/'
-        : '/simulator/?lang=' + encodeURIComponent(select.value) +
-          '&target=' + encodeURIComponent(slug);
+        : landingLang()
+          ? '/' + encodeURIComponent(select.value) + '/' + slug + '/'
+          : '/simulator/?lang=' + encodeURIComponent(select.value) +
+            '&target=' + encodeURIComponent(slug);
       if (inFrame) {
         try { window.top.location.href = dest; return; } catch (e) {}
       }
