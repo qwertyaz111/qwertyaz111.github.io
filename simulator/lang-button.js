@@ -1,13 +1,14 @@
 /* Language selector for direct simulator pages.
    Loaded by each wholesome simulator with one script tag. Choosing a
    non-Japanese language opens the same simulator through the wrapper.
-   Inside the wrapper iframe this does nothing (the wrapper has its own).
+   Inside the wrapper iframe the selector is not added (the wrapper has
+   its own), but the collapsed-panel display below still applies.
    The selector sits beside the description text inside the settings
    panel (or page header), so it scrolls away with the content and
    disappears when the panel is closed. */
 (function () {
   'use strict';
-  if (window.top !== window.self) return;
+  var inFrame = window.top !== window.self;
   var slug = (window.location.pathname.split('/').filter(Boolean)[0] || '');
   if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) return;
   var LANGS = [
@@ -32,7 +33,42 @@
     ['ru', '🇷🇺 Русский'],
     ['tr', '🇹🇷 Türkçe']
   ];
+  // Collapsed panel: hide the title/header too, leaving only a small
+  // "設定を表示" pill (same style as the two-shot camera view).
+  function setupPanel() {
+    var panel = document.getElementById('ui-panel');
+    if (!panel || document.getElementById('taikakusa-panel-style')) return;
+    var style = document.createElement('style');
+    style.id = 'taikakusa-panel-style';
+    style.textContent =
+      '#ui-panel.collapsed,#ui-panel.minimized{width:auto !important;' +
+      'right:auto !important;max-height:none !important;' +
+      'padding:8px 10px !important;overflow:hidden !important}' +
+      '#ui-panel.collapsed #ui-content,#ui-panel.minimized #ui-content,' +
+      '#ui-panel.collapsed .app-title,#ui-panel.minimized .app-title' +
+      '{display:none !important}' +
+      '#ui-panel.collapsed .panel-header,#ui-panel.minimized .panel-header' +
+      '{margin:0 !important;padding:0 !important;border-bottom:none !important;' +
+      'position:static !important}';
+    document.head.appendChild(style);
+    var toggle = document.getElementById('toggle-text');
+    if (!toggle) return;
+    var sync = function () {
+      var closed = panel.classList.contains('collapsed') ||
+        panel.classList.contains('minimized');
+      var t = toggle.textContent.trim();
+      if (closed && t === '開く') toggle.textContent = '設定を表示';
+      if (!closed && t === '設定を表示') toggle.textContent = '閉じる';
+    };
+    sync();
+    new MutationObserver(sync).observe(panel,
+      { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(sync).observe(toggle,
+      { childList: true, characterData: true, subtree: true });
+  }
   function mount() {
+    setupPanel();
+    if (inFrame) return;
     if (!document.body || document.getElementById('taikakusa-lang-select')) return;
     var select = document.createElement('select');
     select.id = 'taikakusa-lang-select';
