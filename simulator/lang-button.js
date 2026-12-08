@@ -21,6 +21,10 @@
     ['de', '🇩🇪 Deutsch'],
     ['fr', '🇫🇷 Français'],
     ['it', '🇮🇹 Italiano'],
+    ['sv', '🇸🇪 Svenska'],
+    ['no', '🇳🇴 Norsk'],
+    ['da', '🇩🇰 Dansk'],
+    ['fi', '🇫🇮 Suomi'],
     ['pl', '🇵🇱 Polski'],
     ['ru', '🇷🇺 Русский'],
     ['tr', '🇹🇷 Türkçe']

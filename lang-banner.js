@@ -2,7 +2,7 @@
    and the Japanese hub. No redirect; Japanese browsers see nothing. */
 (function () {
   'use strict';
-  var LABELS = {en:'English',ko:'한국어','zh-cn':'简体中文','zh-tw':'繁體中文',es:'Español',id:'Bahasa Indonesia',vi:'Tiếng Việt',pt:'Português',de:'Deutsch',fr:'Français',it:'Italiano',ru:'Русский',pl:'Polski',tr:'Türkçe',th:'ไทย'};
+  var LABELS = {en:'English',ko:'한국어','zh-cn':'简体中文','zh-tw':'繁體中文',es:'Español',id:'Bahasa Indonesia',vi:'Tiếng Việt',pt:'Português',de:'Deutsch',fr:'Français',it:'Italiano',ru:'Русский',pl:'Polski',tr:'Türkçe',th:'ไทย',sv:'Svenska',no:'Norsk',da:'Dansk',fi:'Suomi'};
   function match(tag) {
     tag = (tag || '').toLowerCase();
     if (tag.indexOf('zh-hant') === 0 || tag === 'zh-tw' || tag === 'zh-hk' || tag === 'zh-mo') return 'zh-tw';

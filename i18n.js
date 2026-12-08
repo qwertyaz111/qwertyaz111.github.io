@@ -5,7 +5,7 @@
    without a valid lang the simulator is shown in original Japanese. */
 (function () {
   'use strict';
-  var LANGS = ['en','ko','zh-cn','zh-tw','id','vi','th','es','pt','de','fr','it','pl','ru','tr'];
+  var LANGS = ['en','ko','zh-cn','zh-tw','id','vi','th','es','pt','de','fr','it','sv','no','da','fi','pl','ru','tr'];
   var params = new URLSearchParams(window.location.search);
   // Language priority: explicit ?lang= > saved manual choice >
   // browser language (navigator.languages) > English fallback.
