@@ -17,7 +17,7 @@
     ['vi', '🇻🇳 Tiếng Việt'],
     ['th', '🇹🇭 ไทย'],
     ['es', '🇪🇸 Español'],
-    ['pt', '🇧🇷 Português'],
+    ['pt', '🇧🇷/🇵🇹 Português'],
     ['de', '🇩🇪 Deutsch'],
     ['fr', '🇫🇷 Français'],
     ['it', '🇮🇹 Italiano'],
