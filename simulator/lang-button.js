@@ -293,16 +293,9 @@
       desc.style.flex = '1 1 auto';
       desc.style.minWidth = '0';
       desc.style.textAlign = 'left';
-      // Translated descriptions are longer and would wrap to two
-      // lines, pushing the panel content down versus the Japanese
-      // page. Keep them on one line (ellipsis) so the layout is
-      // identical in every language. Japanese is untouched.
-      if (select.value !== 'ja') {
-        desc.style.display = '-webkit-box';
-        desc.style.webkitLineClamp = '1';
-        desc.style.webkitBoxOrient = 'vertical';
-        desc.style.overflow = 'hidden';
-      }
+      // Translated descriptions are longer than the Japanese text.
+      // Let them wrap and show in full; only the description grows
+      // downward, so the settings below shift by its extra lines.
       row.appendChild(desc);
       row.appendChild(select);
     } else {
