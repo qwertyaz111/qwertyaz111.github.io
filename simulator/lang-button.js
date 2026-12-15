@@ -95,6 +95,13 @@
   function setupViewLabel() {
     var label = document.getElementById('view-label');
     if (!label || label.dataset.taikakusaViewTap) return;
+    // Some simulators (duet/quartet) manage the label themselves:
+    // their markup already carries the "↻" prefix and an inline
+    // onclick="switchView()", and they keep the panel button text in
+    // sync on their own. Adding our icon and pointerup handler on
+    // top doubled the arrow ("↻ ↻ …") and advanced the viewpoint
+    // twice per tap, so leave those labels entirely alone.
+    if (label.getAttribute('onclick')) return;
     var btn = document.querySelector('button[onclick*="switchView"]');
     if (!btn && typeof window.switchView !== 'function') return;
     var syncButton = function () {
@@ -129,6 +136,9 @@
     label.setAttribute('tabindex', '0');
     var ensureIcon = function () {
       if (label.querySelector('[data-taikakusa-view-icon]')) return;
+      // The simulator's own label text already starts with the
+      // arrow; never stack a second one in front of it.
+      if (/^\s*↻/.test(label.textContent)) return;
       var icon = document.createElement('span');
       icon.setAttribute('data-taikakusa-view-icon', '1');
       icon.textContent = '↻ ';
