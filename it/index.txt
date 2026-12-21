@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulatore di differenza di altezza</title>
+<meta name="description" content="Inserisci due altezze e confronta le differenze di altezza e corporatura in scene 3D come abbracci, kabedon e trasporto da principessa.">
+<link rel="canonical" href="https://qwertyaz111.github.io/it/">
+<!-- seo-hreflang:start -->
+<link rel="alternate" hreflang="ja" href="https://qwertyaz111.github.io/my-site-hub/">
+<link rel="alternate" hreflang="en" href="https://qwertyaz111.github.io/en/">
+<link rel="alternate" hreflang="ko" href="https://qwertyaz111.github.io/ko/">
+<link rel="alternate" hreflang="zh-CN" href="https://qwertyaz111.github.io/zh-cn/">
+<link rel="alternate" hreflang="zh-TW" href="https://qwertyaz111.github.io/zh-tw/">
+<link rel="alternate" hreflang="id" href="https://qwertyaz111.github.io/id/">
+<link rel="alternate" hreflang="vi" href="https://qwertyaz111.github.io/vi/">
+<link rel="alternate" hreflang="th" href="https://qwertyaz111.github.io/th/">
+<link rel="alternate" hreflang="es" href="https://qwertyaz111.github.io/es/">
+<link rel="alternate" hreflang="pt" href="https://qwertyaz111.github.io/pt/">
+<link rel="alternate" hreflang="de" href="https://qwertyaz111.github.io/de/">
+<link rel="alternate" hreflang="fr" href="https://qwertyaz111.github.io/fr/">
+<link rel="alternate" hreflang="it" href="https://qwertyaz111.github.io/it/">
+<link rel="alternate" hreflang="sv" href="https://qwertyaz111.github.io/sv/">
+<link rel="alternate" hreflang="no" href="https://qwertyaz111.github.io/no/">
+<link rel="alternate" hreflang="da" href="https://qwertyaz111.github.io/da/">
+<link rel="alternate" hreflang="fi" href="https://qwertyaz111.github.io/fi/">
+<link rel="alternate" hreflang="pl" href="https://qwertyaz111.github.io/pl/">
+<link rel="alternate" hreflang="ru" href="https://qwertyaz111.github.io/ru/">
+<link rel="alternate" hreflang="tr" href="https://qwertyaz111.github.io/tr/">
+<link rel="alternate" hreflang="x-default" href="https://qwertyaz111.github.io/my-site-hub/">
+<!-- seo-hreflang:end -->
+<meta property="og:site_name" content="体格差シミュレーター">
+<meta property="og:title" content="Simulatore di differenza di altezza">
+<meta property="og:description" content="Inserisci due altezze e confronta le differenze di altezza e corporatura in scene 3D come abbracci, kabedon e trasporto da principessa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qwertyaz111.github.io/it/">
+<link rel="icon" sizes="256x256" href="/my-site-hub/favicon.png">
+<link rel="apple-touch-icon" href="/my-site-hub/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{font-family:'Noto Sans JP','Helvetica Neue',Arial,sans-serif;background:#fdf6e3;color:#5c4b3a;margin:0;padding:12px 10px 80px;display:flex;flex-direction:column;align-items:center;min-height:100vh;-webkit-text-size-adjust:100%}
+header{text-align:center;margin-bottom:8px;width:100%}
+.site-intro{font-size:.72rem;line-height:1.35;color:#8c7b6a;margin-top:5px}
+h1{font-weight:700;font-size:clamp(1rem,4.5vw,1.4rem);margin:0 auto;position:relative;display:inline-block;padding:0 22px;white-space:nowrap;z-index:1}
+h1::after{content:'♡';position:absolute;right:0;top:-3px;color:#f2a65a;font-size:.95rem;transform:rotate(12deg)}
+h1::before{content:'';position:absolute;bottom:2px;left:16px;right:16px;height:7px;background:#ffcc3359;border-radius:999px;z-index:-1}
+.info-container{position:relative;width:100%;max-width:600px;background:rgba(255,255,255,.88);border-radius:18px;padding:10px 12px 12px;margin-bottom:10px;border:1.5px solid rgba(255,204,51,.5);box-shadow:0 4px 12px rgba(230,170,60,.14);text-align:center}
+.info-container::before{content:'♡';position:absolute;left:10px;top:4px;color:#f6c177;font-size:.85rem}
+.info-container::after{content:'♡';position:absolute;right:10px;top:4px;color:#f6c177;font-size:.85rem}
+.rule-text{font-size:.72rem;line-height:1.35}
+.warning{color:#e67e22;font-weight:bold}
+.notice-text{margin-top:4px;font-size:.68rem;color:#8c7b6a;line-height:1.25}
+.inspiration-credit{margin-top:4px;font-size:.68rem;line-height:1.45;color:#8c7b6a}
+.inspiration-credit a{color:#bf5a12;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.link-row{margin-top:6px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.sns-link{color:#5c4b3a;text-decoration:none;font-size:.72rem;font-weight:700}
+.secret-row{margin-top:12px;display:flex;justify-content:center}
+.extra-link-btn{display:inline-block;background:rgba(255,204,51,.15);border:1px dashed rgba(140,123,106,.4);color:#8c7b6a;text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:.02em;padding:9px 18px;border-radius:8px;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.extra-link-btn:hover{background:rgba(255,204,51,.24);border-color:rgba(140,123,106,.62);color:#7a6857}
+.extra-link-btn:focus-visible{outline:3px solid rgba(255,204,51,.45);outline-offset:3px}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%;max-width:600px;margin-bottom:10px}
+.filter-btn{font-family:inherit;font-size:.72rem;font-weight:700;color:#5c4b3a;background:#ffffff;border:1.5px solid rgba(255,204,51,.45);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filter-btn.active{background:linear-gradient(135deg,#fff3cd,#ffcc33);border-color:#ffb347}
+.filter-btn.active::before{content:'♡ '}
+.container{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:600px;width:100%}
+.card{background:#ffffff;border-radius:18px;padding:8px;text-decoration:none;color:inherit;box-shadow:0 4px 12px rgba(230,170,60,.14);border:1.5px solid rgba(255,204,51,.5);display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 8px 18px #ffcc3366}
+.preview{width:100%;aspect-ratio:560/444;object-fit:cover;border-radius:13px;display:block;background:#fff;border:1px solid rgba(255,204,51,.35)}
+.placeholder{display:flex;align-items:center;justify-content:center;font-size:3rem;background:#fff3cd}
+.card-title{font-weight:700;font-size:.74rem;letter-spacing:-.02em;line-height:1.3;display:flex;align-items:center;gap:5px;min-height:2.6em}
+.icon{font-size:1.05rem;line-height:1;flex-shrink:0}
+.scroll-hint-banner{position:fixed;bottom:0;left:0;width:100%;background:linear-gradient(to top,#fdf6e3fa 75%,#fdf6e300);padding:14px 0 16px;text-align:center;pointer-events:none;z-index:100;transition:opacity .3s,transform .3s}
+.scroll-hint-banner.hidden{opacity:0;transform:translateY(20px)}
+.scroll-hint-content{display:inline-block;background:linear-gradient(135deg,#ffffff,#fff3cd);border:2px solid #ffcc33;color:#5c4b3a;font-weight:700;font-size:.8rem;padding:6px 16px;border-radius:999px;animation:bounce 1.6s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+h1{white-space:normal;line-height:1.3}
+body{padding-top:54px}.lang-nav{position:absolute;top:10px;right:10px;z-index:20}.lang-nav select{font:inherit;font-size:.8rem;font-weight:700;color:#5c4b3a;background:rgba(255,255,255,.92);border:1.5px solid rgba(255,204,51,.7);border-radius:999px;padding:5px 8px;min-height:34px;max-width:min(52vw,220px);cursor:pointer}
+
+</style>
+</head>
+<body>
+<header><h1>Simulatore di differenza di altezza</h1><div class="site-intro">Inserisci l’altezza di due persone e confronta la loro differenza di altezza e corporatura in molte scene 3D.</div></header>
+<nav class="lang-nav" aria-label="Language"><select aria-label="Language" onchange="location.href=this.value"><option value="https://qwertyaz111.github.io/my-site-hub/">🇯🇵 日本語</option><option value="https://qwertyaz111.github.io/en/">🇺🇸/🇬🇧 English</option><option value="https://qwertyaz111.github.io/ko/">🇰🇷 한국어</option><option value="https://qwertyaz111.github.io/zh-cn/">🇨🇳 简体中文</option><option value="https://qwertyaz111.github.io/zh-tw/">🇹🇼 繁體中文</option><option value="https://qwertyaz111.github.io/id/">🇮🇩 Bahasa Indonesia</option><option value="https://qwertyaz111.github.io/vi/">🇻🇳 Tiếng Việt</option><option value="https://qwertyaz111.github.io/th/">🇹🇭 ไทย</option><option value="https://qwertyaz111.github.io/es/">🇪🇸 Español</option><option value="https://qwertyaz111.github.io/pt/">🇧🇷/🇵🇹 Português</option><option value="https://qwertyaz111.github.io/de/">🇩🇪 Deutsch</option><option value="https://qwertyaz111.github.io/fr/">🇫🇷 Français</option><option value="https://qwertyaz111.github.io/it/" selected>🇮🇹 Italiano</option><option value="https://qwertyaz111.github.io/sv/">🇸🇪 Svenska</option><option value="https://qwertyaz111.github.io/no/">🇳🇴 Norsk</option><option value="https://qwertyaz111.github.io/da/">🇩🇰 Dansk</option><option value="https://qwertyaz111.github.io/fi/">🇫🇮 Suomi</option><option value="https://qwertyaz111.github.io/pl/">🇵🇱 Polski</option><option value="https://qwertyaz111.github.io/ru/">🇷🇺 Русский</option><option value="https://qwertyaz111.github.io/tr/">🇹🇷 Türkçe</option></select></nav>
+<div class="info-container">
+<div class="rule-text">Sentiti libero di pubblicare screenshot, modificare e ricalcare.<br><span class="warning">*Si prega di evitare l&#x27;uso commerciale o a scopo di lucro.</span></div>
+<div class="notice-text">Nuovi strumenti verranno aggiunti man mano che saranno pronti.<br>Invia opinioni e commenti tramite Marshmallow o DM.</div>
+<div class="inspiration-credit">L’idea di confrontare le altezze una accanto all’altra è ispirata a <a href="https://hikaku-sitatter.com" target="_blank" rel="noopener">『身長比較したったー』</a>. Questi simulatori di differenza di altezza, scena per scena, sono mie creazioni originali.</div><div class="link-row"><a class="sns-link" href="https://x.com/qwertyaz111">𝕏 (ex Twitter)</a></div>
+<div class="secret-row"><a class="extra-link-btn" href="https://qwertyaz111.itch.io/r18-my-site-hub">❓❓❓</a></div>
+</div>
+<div class="filter-row"><button class="filter-btn active" data-filter="all">Tutto</button><button class="filter-btn" data-filter="date">Quotidiano / Appuntamenti</button><button class="filter-btn" data-filter="dakko">Trasporto / Abbracci</button><button class="filter-btn" data-filter="music">Musica</button><button class="filter-btn" data-filter="club">Club / Sport</button><button class="filter-btn" data-filter="tool">Strumenti</button><button class="filter-btn" data-filter="game">Giochi</button></div>
+<div class="container">
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/it/hand-size-comparison/"><img class="preview" data-thumb="hand-size-comparison" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Confronto dimensione mani"><div class="card-title"><span class="icon">✋</span>Confronto dimensione mani</div></a>
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/it/foot-size-comparison/"><img class="preview" data-thumb="foot-size-comparison" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Confronto dimensione piedi"><div class="card-title"><span class="icon">🦶</span>Confronto dimensione piedi</div></a>
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/it/eye-level-simulator/"><img class="preview" data-thumb="eye-level-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore di differenza di altezza degli occhi"><div class="card-title"><span class="icon">👀</span>Simulatore di differenza di altezza degli occhi</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/shared-shirt-simulator/"><img class="preview" data-thumb="shared-shirt-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore camicia del fidanzato"><div class="card-title"><span class="icon">👔</span>Simulatore camicia del fidanzato</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/stroll-date-simulator/"><img class="preview" data-thumb="stroll-date-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore passeggiata insieme"><div class="card-title"><span class="icon">👣</span>Simulatore passeggiata insieme</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/kabedon-floor-simulator/"><img class="preview" data-thumb="kabedon-floor-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore kabedon sul pavimento"><div class="card-title"><span class="icon">💓</span>Simulatore kabedon sul pavimento</div></a>
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/it/3d-height-comparison/"><img class="preview" data-thumb="3d-height-comparison" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Confronto altezza 3D"><div class="card-title"><span class="icon">📏</span>Confronto altezza 3D</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/it/hug-simulator/"><img class="preview" data-thumb="hug-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore abbraccio"><div class="card-title"><span class="icon">🫂</span>Simulatore abbraccio</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/it/cuddling-simulator/"><img class="preview" data-thumb="cuddling-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore coccole a letto"><div class="card-title"><span class="icon">💤</span>Simulatore coccole a letto</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/couple-pic-simulator/"><img class="preview" data-thumb="couple-pic-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore foto di coppia"><div class="card-title"><span class="icon">🤳</span>Simulatore foto di coppia</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/kiss-simulator/"><img class="preview" data-thumb="kiss-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore bacio"><div class="card-title"><span class="icon">💋</span>Simulatore bacio</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/aiaigasa-simulator/"><img class="preview" data-thumb="aiaigasa-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore ombrello condiviso"><div class="card-title"><span class="icon">☔</span>Simulatore ombrello condiviso</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/photo-booth-simulator/"><img class="preview" data-thumb="photo-booth-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore cabina fotografica"><div class="card-title"><span class="icon">📸</span>Simulatore cabina fotografica</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/sitting-simulator/"><img class="preview" data-thumb="sitting-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore seduti insieme"><div class="card-title"><span class="icon">🪑</span>Simulatore seduti insieme</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/kabedon-simulator/"><img class="preview" data-thumb="kabedon-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore kabedon"><div class="card-title"><span class="icon">🧱</span>Simulatore kabedon</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/stay-at-home-date-simulator/"><img class="preview" data-thumb="stay-at-home-date-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore appuntamento a casa"><div class="card-title"><span class="icon">🏠</span>Simulatore appuntamento a casa</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/lap-pillow-simulator/"><img class="preview" data-thumb="lap-pillow-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore testa sulle ginocchia"><div class="card-title"><span class="icon">🦵</span>Simulatore testa sulle ginocchia</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/sharing-a-scarf-simulator/"><img class="preview" data-thumb="sharing-a-scarf-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore sciarpa condivisa"><div class="card-title"><span class="icon">🧣</span>Simulatore sciarpa condivisa</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/it/piggyback-simulator/"><img class="preview" data-thumb="piggyback-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore trasporto sulla schiena"><div class="card-title"><span class="icon">🎒</span>Simulatore trasporto sulla schiena</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/put-to-bed-simulator/"><img class="preview" data-thumb="put-to-bed-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore mettere a letto"><div class="card-title"><span class="icon">👶</span>Simulatore mettere a letto</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/bookshelf-simulator/"><img class="preview" data-thumb="bookshelf-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore libreria"><div class="card-title"><span class="icon">📚</span>Simulatore libreria</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/it/princess-carry-simulator/"><img class="preview" data-thumb="princess-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore trasporto da principessa"><div class="card-title"><span class="icon">👸</span>Simulatore trasporto da principessa</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/it/leg-hold-simulator/"><img class="preview" data-thumb="leg-hold-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore seduti in grembo"><div class="card-title"><span class="icon">🤲</span>Simulatore seduti in grembo</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/hakozume-simulator/"><img class="preview" data-thumb="hakozume-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore insieme in una scatola"><div class="card-title"><span class="icon">📦</span>Simulatore insieme in una scatola</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/straddling-simulator/"><img class="preview" data-thumb="straddling-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore seduti a cavalcioni"><div class="card-title"><span class="icon">🏇</span>Simulatore seduti a cavalcioni</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/beddon-simulator/"><img class="preview" data-thumb="beddon-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore kabedon a letto"><div class="card-title"><span class="icon">🛏</span>Simulatore kabedon a letto</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/propose-simulator/"><img class="preview" data-thumb="propose-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore proposta di matrimonio"><div class="card-title"><span class="icon">💍</span>Simulatore proposta di matrimonio</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/it/piggyback-ride-simulator/"><img class="preview" data-thumb="piggyback-ride-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore sulle spalle"><div class="card-title"><span class="icon">🦒</span>Simulatore sulle spalle</div></a>
+<a class="card" data-genre="tool" href="https://qwertyaz111.github.io/it/auditory-simulator/"><img class="preview" data-thumb="auditory-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore percezione della voce"><div class="card-title"><span class="icon">🗣</span>Simulatore percezione della voce</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/handhold-simulator/"><img class="preview" data-thumb="handhold-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore tenersi per mano"><div class="card-title"><span class="icon">🤝</span>Simulatore tenersi per mano</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/cheek-cupping-simulator/"><img class="preview" data-thumb="cheek-cupping-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore mani sulle guance"><div class="card-title"><span class="icon">🫪</span>Simulatore mani sulle guance</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/chin-lift-simulator/"><img class="preview" data-thumb="chin-lift-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore sollevare il mento"><div class="card-title"><span class="icon">🤌</span>Simulatore sollevare il mento</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/it/koala-hug-simulator/"><img class="preview" data-thumb="koala-hug-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore abbraccio koala"><div class="card-title"><span class="icon">🐨</span>Simulatore abbraccio koala</div></a>
+<a class="card" data-genre="game" href="https://qwertyaz111.github.io/it/color-mat-game-simulator/"><img class="preview" data-thumb="color-mat-game-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore gioco del tappetino colorato"><div class="card-title"><span class="icon">🎨</span>Simulatore gioco del tappetino colorato</div></a>
+<a class="card" data-genre="music" href="https://qwertyaz111.github.io/it/duet-simulator/"><img class="preview" data-thumb="duet-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore duetto musicale"><div class="card-title"><span class="icon">🎵</span>Simulatore duetto musicale</div></a>
+<a class="card" data-genre="music" href="https://qwertyaz111.github.io/it/quartet-simulator/"><img class="preview" data-thumb="quartet-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore quartetto musicale"><div class="card-title"><span class="icon">🎻</span>Simulatore quartetto musicale</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/suitcase-simulator/"><img class="preview" data-thumb="suitcase-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore valigia"><div class="card-title"><span class="icon">🧳</span>Simulatore valigia</div></a>
+<a class="card" data-genre="club" href="https://qwertyaz111.github.io/it/club-activity-simulator/"><img class="preview" data-thumb="club-activity-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore club scolastici"><div class="card-title"><span class="icon">🏅</span>Simulatore club scolastici</div></a>
+<a class="card" data-genre="date" href="https://qwertyaz111.github.io/it/3d-shared-shirt-simulator/"><img class="preview" data-thumb="3d-shared-shirt-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore 3D camicia del fidanzato"><div class="card-title"><span class="icon">👔</span>Simulatore 3D camicia del fidanzato</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/it/estonian-style-simulator/"><img class="preview" data-thumb="estonian-style-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore trasporto estone"><div class="card-title"><span class="icon">🇪🇪</span>Simulatore trasporto estone</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/it/firemans-carry-simulator/"><img class="preview" data-thumb="firemans-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore trasporto da pompiere"><div class="card-title"><span class="icon">🧑‍🚒</span>Simulatore trasporto da pompiere</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/it/shoulder-carry-simulator/"><img class="preview" data-thumb="shoulder-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore trasporto sacco di riso"><div class="card-title"><span class="icon">🌾</span>Simulatore trasporto sacco di riso</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/it/underarm-carry-simulator/"><img class="preview" data-thumb="underarm-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Simulatore trasporto sotto il braccio"><div class="card-title"><span class="icon">🏈</span>Simulatore trasporto sotto il braccio</div></a>
+</div>
+<div class="scroll-hint-banner" id="scrollHint"><span class="scroll-hint-content">👇 Ci sono altri simulatori qui sotto!</span></div>
+<script>
+document.querySelectorAll('.filter-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    var f=btn.dataset.filter;
+    document.querySelectorAll('.card').forEach(function(card){
+      card.style.display=(f==='all'||card.dataset.genre.split(' ').indexOf(f)>=0)?'':'none';
+    });
+    requestAnimationFrame(updateHint);
+  });
+});
+var hint=document.getElementById('scrollHint');
+function updateHint(){
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  if(max<=50||window.scrollY>=max-50){hint.classList.add('hidden');}
+  else{hint.classList.remove('hidden');}
+}
+window.addEventListener('scroll',updateHint,{passive:true});
+window.addEventListener('resize',updateHint);
+updateHint();
+</script>
+<script src="/thumbs.js?v=20261221"></script>
+<script src="/lang-banner.js?v=20261209"></script>
+</body>
+</html>
