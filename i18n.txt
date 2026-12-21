@@ -60,8 +60,12 @@
     if (Object.prototype.hasOwnProperty.call(dict, trimmed)) {
       return s.replace(trimmed, dict[trimmed]);
     }
-    var m = s.match(/^(\s*)(.+?)\s*の視点(\s*)$/);
-    if (m && dict['の視点']) return m[1] + m[2] + dict['の視点'] + m[3];
+    var m = s.match(/^(\s*↻?\s*)(.+?)\s*の視点(\s*)$/);
+    if (m && dict['の視点']) {
+      var who = m[2].trim();
+      if (Object.prototype.hasOwnProperty.call(dict, who)) who = dict[who];
+      return m[1] + who + dict['の視点'] + m[3];
+    }
     var out = '';
     var i = 0;
     while (i < s.length) {
@@ -284,7 +288,7 @@
   }
   document.documentElement.lang = lang;
   var s = document.createElement('script');
-  s.src = '/i18n/' + lang + '.js?v=20261221';
+  s.src = '/i18n/' + lang + '.js?v=20261221b';
   s.onload = function () {
     dict = window.__TAIKAKUSA_I18N__ || null;
     if (dict) {
