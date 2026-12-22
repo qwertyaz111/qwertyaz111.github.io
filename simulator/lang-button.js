@@ -7,6 +7,30 @@
    disappears when the panel is closed — same in every language. */
 (function () {
   'use strict';
+  // Favicon for every simulator page, shared from the hub so each
+  // simulator repository stays a single file. Skipped per type when
+  // the page already declares its own icon.
+  (function addFavicon() {
+    var href = 'https://qwertyaz111.github.io/my-site-hub/favicon.png';
+    var head = document.head || document.documentElement;
+    if (!document.querySelector('link[rel~="icon"]')) {
+      ['512x512', '192x192', '32x32'].forEach(function (sizes) {
+        var link = document.createElement('link');
+        link.rel = 'icon';
+        link.type = 'image/png';
+        link.sizes = sizes;
+        link.href = href;
+        head.appendChild(link);
+      });
+    }
+    if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+      var touch = document.createElement('link');
+      touch.rel = 'apple-touch-icon';
+      touch.sizes = '180x180';
+      touch.href = href;
+      head.appendChild(touch);
+    }
+  })();
   var inFrame = window.top !== window.self;
   var slug = (window.location.pathname.split('/').filter(Boolean)[0] || '');
   if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) return;
