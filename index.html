@@ -74,27 +74,26 @@ h1{font-size:clamp(1.65rem,7.4vw,2.45rem);font-weight:900;letter-spacing:.02em;l
 <p class="lang-select-wrap"><select aria-label="Language" onchange="location.href=this.value"><option value="/my-site-hub/" selected>🇯🇵 日本語</option><option value="/en/">🇺🇸/🇬🇧 English</option><option value="/ko/">🇰🇷 한국어</option><option value="/zh-cn/">🇨🇳 简体中文</option><option value="/zh-tw/">🇹🇼 繁體中文</option><option value="/id/">🇮🇩 Bahasa Indonesia</option><option value="/vi/">🇻🇳 Tiếng Việt</option><option value="/th/">🇹🇭 ไทย</option><option value="/es/">🇪🇸 Español</option><option value="/pt/">🇧🇷/🇵🇹 Português</option><option value="/de/">🇩🇪 Deutsch</option><option value="/fr/">🇫🇷 Français</option><option value="/it/">🇮🇹 Italiano</option><option value="/sv/">🇸🇪 Svenska</option><option value="/no/">🇳🇴 Norsk</option><option value="/da/">🇩🇰 Dansk</option><option value="/fi/">🇫🇮 Suomi</option><option value="/pl/">🇵🇱 Polski</option><option value="/ru/">🇷🇺 Русский</option><option value="/tr/">🇹🇷 Türkçe</option></select></p>
 <!-- lang-dropdown:end -->
 </main>
-<script src="/entrance-photos.js"></script>
+<script src="/entrance-photos.js?v=20261223-0503"></script>
 <script>
 const SETS={
  mobile:{dw:390,dh:844,figs:[
   ['hug-simulator',66,134,118,-5],['couple-pic-simulator',192,112,82,3],
-  ['aiaigasa-simulator',314,148,104,5],['chin-lift-simulator',60,710,92,7],
-  ['propose-simulator',156,720,126,-3],['cheek-cupping-simulator',254,708,108,-4],
+  ['aiaigasa-simulator',314,148,104,5],['duet-simulator',60,710,92,7],
+  ['leg-hold-simulator',156,720,126,-3],['hakozume-simulator',254,708,108,-4],
   ['koala-hug-simulator',338,714,84,5]]},
  tablet:{dw:768,dh:1024,figs:[
   ['hug-simulator',132,156,132,-5],['couple-pic-simulator',384,132,94,3],
   ['aiaigasa-simulator',636,154,118,5],['kiss-simulator',92,362,98,-6],
-  ['piggyback-ride-simulator',672,362,124,6],['cheek-cupping-simulator',94,666,104,-4],
-  ['stroll-date-simulator',676,666,92,6],['chin-lift-simulator',162,884,126,7],
-  ['propose-simulator',384,892,146,-3],['koala-hug-simulator',608,886,100,5]]},
+  ['piggyback-ride-simulator',672,362,124,6],['hakozume-simulator',94,666,104,-4],
+  ['straddling-simulator',676,666,92,6],['duet-simulator',162,884,126,7],
+  ['leg-hold-simulator',384,892,146,-3],['koala-hug-simulator',608,886,100,5]]},
  desktop:{dw:1280,dh:800,figs:[
   ['hug-simulator',182,136,128,-5],['couple-pic-simulator',480,118,92,3],
-  ['sharing-a-scarf-simulator',772,128,118,-6],['aiaigasa-simulator',1068,134,102,5],
+  ['straddling-simulator',772,128,118,-6],['aiaigasa-simulator',1068,134,102,5],
   ['kiss-simulator',194,334,96,-6],['piggyback-ride-simulator',1082,334,126,6],
-  ['princess-carry-simulator',196,548,104,-4],['stroll-date-simulator',1086,548,90,6],
-  ['chin-lift-simulator',272,686,122,7],['propose-simulator',552,690,148,-3],
-  ['cheek-cupping-simulator',790,690,100,-4],['koala-hug-simulator',1042,688,116,5]]}
+  ['princess-carry-simulator',196,548,104,-4],['shoulder-carry-simulator',1086,548,90,6],['duet-simulator',272,686,122,7],['leg-hold-simulator',552,690,148,-3],
+  ['hakozume-simulator',790,690,100,-4],['koala-hug-simulator',1042,688,116,5]]}
 };
 function layout(){
   const box=document.getElementById('figures');box.innerHTML='';
