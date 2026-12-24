@@ -288,7 +288,7 @@
   }
   document.documentElement.lang = lang;
   var s = document.createElement('script');
-  s.src = '/i18n/' + lang + '.js?v=20261224';
+  s.src = '/i18n/' + lang + '.js?v=20261224b';
   s.onload = function () {
     dict = window.__TAIKAKUSA_I18N__ || null;
     if (dict) {
