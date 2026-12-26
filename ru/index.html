@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Симулятор разницы в росте</title>
 <meta name="description" content="Введите рост двух людей и сравните разницу в росте и телосложении в 3D-сценах: объятия, кабэдон и ношение на руках, как принцессу.">
 <link rel="canonical" href="https://qwertyaz111.github.io/ru/">
@@ -38,6 +38,7 @@
 <link rel="apple-touch-icon" href="/my-site-hub/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
+        html, body, button, input, select, a { touch-action: manipulation; }
 *{box-sizing:border-box}
 body{font-family:'Noto Sans JP','Helvetica Neue',Arial,sans-serif;background:#fdf6e3;color:#5c4b3a;margin:0;padding:12px 10px 80px;display:flex;flex-direction:column;align-items:center;min-height:100vh;-webkit-text-size-adjust:100%}
 header{text-align:center;margin-bottom:8px;width:100%}
@@ -161,5 +162,22 @@ updateHint();
 </script>
 <script src="/thumbs.js?v=20261226-1754"></script>
 <script src="/lang-banner.js?v=20261209"></script>
+<script>
+// ダブルタップ拡大だけ止める（ピンチ拡大はそのまま）
+(function () {
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', function (e) {
+    const now = Date.now();
+    const t = e.target;
+    const isField = t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA');
+    if (!isField && now - lastTouchEnd <= 350) {
+      e.preventDefault();
+      const btn = t && t.closest ? t.closest('button') : null;
+      if (btn) btn.click();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
+})();
+</script>
 </body>
 </html>
