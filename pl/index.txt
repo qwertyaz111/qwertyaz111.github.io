@@ -56,7 +56,7 @@ h1::before{content:'';position:absolute;bottom:2px;left:16px;right:16px;height:7
 .link-row{margin-top:6px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
 .sns-link{color:#5c4b3a;text-decoration:none;font-size:.72rem;font-weight:700}
 .secret-row{margin-top:12px;display:flex;justify-content:center}
-.extra-link-btn{display:inline-block;background:rgba(255,204,51,.15);border:1px dashed rgba(140,123,106,.4);color:#8c7b6a;text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:.02em;padding:9px 18px;border-radius:8px;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.extra-link-btn{display:inline-block;background:rgba(255,204,51,.15);border:1px dashed rgba(140,123,106,.4);color:#8c7b6a;text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:.02em;padding:4px 10px;border-radius:7px;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
 .extra-link-btn:hover{background:rgba(255,204,51,.24);border-color:rgba(140,123,106,.62);color:#7a6857}
 .extra-link-btn:focus-visible{outline:3px solid rgba(255,204,51,.45);outline-offset:3px}
 .filter-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%;max-width:600px;margin-bottom:10px}
@@ -87,7 +87,7 @@ body{padding-top:54px}.lang-nav{position:absolute;top:10px;right:10px;z-index:20
 <div class="rule-text">Śmiało publikuj zrzuty ekranu, edytuj i odrysowuj.<br><span class="warning">*Proszę powstrzymać się od użytku komercyjnego.</span></div>
 <div class="notice-text">Nowe narzędzia będą dodawane, gdy tylko będą gotowe.<br>Przesyłaj opinie i wrażenia przez Marshmallow lub DM.</div>
 <div class="inspiration-credit">Pomysł porównywania wzrostu obok siebie zainspirował <a href="https://hikaku-sitatter.com" target="_blank" rel="noopener">『身長比較したったー』</a>. Te symulatory różnicy wzrostu dla poszczególnych scen są moimi własnymi dziełami.</div><div class="link-row"><a class="sns-link" href="https://x.com/qwertyaz111">𝕏 (dawniej Twitter)</a></div>
-<div class="secret-row"><a class="extra-link-btn" href="https://qwertyaz111.itch.io/r18-my-site-hub">❓❓❓</a></div>
+<div class="secret-row"><a class="extra-link-btn" href="https://qwertyaz111.itch.io/r18-my-site-hub">🫣🤫😏</a></div>
 </div>
 <div class="filter-row"><button class="filter-btn active" data-filter="all">Wszystko</button><button class="filter-btn" data-filter="date">Codzienność / Randki</button><button class="filter-btn" data-filter="dakko">Noszenie / Przytulanie</button><button class="filter-btn" data-filter="music">Muzyka</button><button class="filter-btn" data-filter="club">Koła / Sport</button><button class="filter-btn" data-filter="tool">Narzędzia</button><button class="filter-btn" data-filter="game">Gry</button></div>
 <div class="container">
@@ -104,7 +104,7 @@ body{padding-top:54px}.lang-nav{position:absolute;top:10px;right:10px;z-index:20
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/pl/kiss-simulator/"><img class="preview" data-thumb="kiss-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Symulator pocałunku"><div class="card-title"><span class="icon">💋</span>Symulator pocałunku</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/pl/aiaigasa-simulator/"><img class="preview" data-thumb="aiaigasa-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Symulator wspólnego parasola"><div class="card-title"><span class="icon">☔</span>Symulator wspólnego parasola</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/pl/photo-booth-simulator/"><img class="preview" data-thumb="photo-booth-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Symulator fotobudki"><div class="card-title"><span class="icon">📸</span>Symulator fotobudki</div></a>
-<a class="card" data-genre="date" href="https://qwertyaz111.github.io/pl/sitting-simulator/"><img class="preview" data-thumb="sitting-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Symulator siedzenia razem"><div class="card-title"><span class="icon">🪑</span>Symulator siedzenia razem</div></a>
+<a class="card" data-genre="date music" href="https://qwertyaz111.github.io/pl/sitting-simulator/"><img class="preview" data-thumb="sitting-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Symulator siedzenia razem"><div class="card-title"><span class="icon">🪑</span>Symulator siedzenia razem</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/pl/kabedon-simulator/"><img class="preview" data-thumb="kabedon-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Symulator kabedonu"><div class="card-title"><span class="icon">🧱</span>Symulator kabedonu</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/pl/stay-at-home-date-simulator/"><img class="preview" data-thumb="stay-at-home-date-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Symulator randki w domu"><div class="card-title"><span class="icon">🏠</span>Symulator randki w domu</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/pl/lap-pillow-simulator/"><img class="preview" data-thumb="lap-pillow-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Symulator głowy na kolanach"><div class="card-title"><span class="icon">🦵</span>Symulator głowy na kolanach</div></a>
@@ -134,6 +134,7 @@ body{padding-top:54px}.lang-nav{position:absolute;top:10px;right:10px;z-index:20
 <a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/pl/firemans-carry-simulator/"><img class="preview" data-thumb="firemans-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Symulator noszenia strażackiego"><div class="card-title"><span class="icon">🧑‍🚒</span>Symulator noszenia strażackiego</div></a>
 <a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/pl/shoulder-carry-simulator/"><img class="preview" data-thumb="shoulder-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Symulator noszenia jak worek ryżu"><div class="card-title"><span class="icon">🌾</span>Symulator noszenia jak worek ryżu</div></a>
 <a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/pl/underarm-carry-simulator/"><img class="preview" data-thumb="underarm-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Symulator noszenia pod pachą"><div class="card-title"><span class="icon">🏈</span>Symulator noszenia pod pachą</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/pl/sitting-hug-simulator/"><img class="preview" data-thumb="sitting-hug-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Symulator przytulania na siedząco"><div class="card-title"><span class="icon">🛋️</span>Symulator przytulania na siedząco</div></a>
 </div>
 <div class="scroll-hint-banner" id="scrollHint"><span class="scroll-hint-content">👇 Poniżej jest więcej symulatorów!</span></div>
 <script>
@@ -158,7 +159,7 @@ window.addEventListener('scroll',updateHint,{passive:true});
 window.addEventListener('resize',updateHint);
 updateHint();
 </script>
-<script src="/thumbs.js?v=20261221"></script>
+<script src="/thumbs.js?v=20261226-1754"></script>
 <script src="/lang-banner.js?v=20261209"></script>
 </body>
 </html>

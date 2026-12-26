@@ -56,7 +56,7 @@ h1::before{content:'';position:absolute;bottom:2px;left:16px;right:16px;height:7
 .link-row{margin-top:6px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
 .sns-link{color:#5c4b3a;text-decoration:none;font-size:.72rem;font-weight:700}
 .secret-row{margin-top:12px;display:flex;justify-content:center}
-.extra-link-btn{display:inline-block;background:rgba(255,204,51,.15);border:1px dashed rgba(140,123,106,.4);color:#8c7b6a;text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:.02em;padding:9px 18px;border-radius:8px;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.extra-link-btn{display:inline-block;background:rgba(255,204,51,.15);border:1px dashed rgba(140,123,106,.4);color:#8c7b6a;text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:.02em;padding:4px 10px;border-radius:7px;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
 .extra-link-btn:hover{background:rgba(255,204,51,.24);border-color:rgba(140,123,106,.62);color:#7a6857}
 .extra-link-btn:focus-visible{outline:3px solid rgba(255,204,51,.45);outline-offset:3px}
 .filter-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%;max-width:600px;margin-bottom:10px}
@@ -87,7 +87,7 @@ body{padding-top:54px}.lang-nav{position:absolute;top:10px;right:10px;z-index:20
 <div class="rule-text">Ekran görüntüsü paylaşmak, düzenlemek ve üzerinden çizmek serbesttir.<br><span class="warning">*Lütfen ticari veya kâr amaçlı kullanımdan kaçının.</span></div>
 <div class="notice-text">Yeni araçlar hazır oldukça sırayla eklenecektir.<br>Görüş ve yorumlarınızı Marshmallow veya DM yoluyla gönderin.</div>
 <div class="inspiration-credit">Boyları yan yana karşılaştırma fikri <a href="https://hikaku-sitatter.com" target="_blank" rel="noopener">『身長比較したったー』</a> adlı çalışmadan ilham aldı. Sahne sahne boy farkı simülatörleri kendi özgün çalışmalarımdır.</div><div class="link-row"><a class="sns-link" href="https://x.com/qwertyaz111">𝕏 (eski Twitter) burada</a></div>
-<div class="secret-row"><a class="extra-link-btn" href="https://qwertyaz111.itch.io/r18-my-site-hub">❓❓❓</a></div>
+<div class="secret-row"><a class="extra-link-btn" href="https://qwertyaz111.itch.io/r18-my-site-hub">🫣🤫😏</a></div>
 </div>
 <div class="filter-row"><button class="filter-btn active" data-filter="all">Tümü</button><button class="filter-btn" data-filter="date">Günlük / Buluşma</button><button class="filter-btn" data-filter="dakko">Taşıma / Sarılma</button><button class="filter-btn" data-filter="music">Müzik</button><button class="filter-btn" data-filter="club">Kulüp / Spor</button><button class="filter-btn" data-filter="tool">Araçlar</button><button class="filter-btn" data-filter="game">Oyunlar</button></div>
 <div class="container">
@@ -104,7 +104,7 @@ body{padding-top:54px}.lang-nav{position:absolute;top:10px;right:10px;z-index:20
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/tr/kiss-simulator/"><img class="preview" data-thumb="kiss-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Öpücük Simülatörü"><div class="card-title"><span class="icon">💋</span>Öpücük Simülatörü</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/tr/aiaigasa-simulator/"><img class="preview" data-thumb="aiaigasa-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Şemsiye Paylaşma Simülatörü"><div class="card-title"><span class="icon">☔</span>Şemsiye Paylaşma Simülatörü</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/tr/photo-booth-simulator/"><img class="preview" data-thumb="photo-booth-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Fotoğraf Kabini Simülatörü"><div class="card-title"><span class="icon">📸</span>Fotoğraf Kabini Simülatörü</div></a>
-<a class="card" data-genre="date" href="https://qwertyaz111.github.io/tr/sitting-simulator/"><img class="preview" data-thumb="sitting-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Yan Yana Oturma Simülatörü"><div class="card-title"><span class="icon">🪑</span>Yan Yana Oturma Simülatörü</div></a>
+<a class="card" data-genre="date music" href="https://qwertyaz111.github.io/tr/sitting-simulator/"><img class="preview" data-thumb="sitting-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Yan Yana Oturma Simülatörü"><div class="card-title"><span class="icon">🪑</span>Yan Yana Oturma Simülatörü</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/tr/kabedon-simulator/"><img class="preview" data-thumb="kabedon-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Kabedon Simülatörü"><div class="card-title"><span class="icon">🧱</span>Kabedon Simülatörü</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/tr/stay-at-home-date-simulator/"><img class="preview" data-thumb="stay-at-home-date-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Evde Buluşma Simülatörü"><div class="card-title"><span class="icon">🏠</span>Evde Buluşma Simülatörü</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/tr/lap-pillow-simulator/"><img class="preview" data-thumb="lap-pillow-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Dizde Yatma Simülatörü"><div class="card-title"><span class="icon">🦵</span>Dizde Yatma Simülatörü</div></a>
@@ -134,6 +134,7 @@ body{padding-top:54px}.lang-nav{position:absolute;top:10px;right:10px;z-index:20
 <a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/tr/firemans-carry-simulator/"><img class="preview" data-thumb="firemans-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="İtfaiyeci taşıması simülatörü"><div class="card-title"><span class="icon">🧑‍🚒</span>İtfaiyeci taşıması simülatörü</div></a>
 <a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/tr/shoulder-carry-simulator/"><img class="preview" data-thumb="shoulder-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Pirinç çuvalı taşıması simülatörü"><div class="card-title"><span class="icon">🌾</span>Pirinç çuvalı taşıması simülatörü</div></a>
 <a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/tr/underarm-carry-simulator/"><img class="preview" data-thumb="underarm-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Koltuk altı taşıması simülatörü"><div class="card-title"><span class="icon">🏈</span>Koltuk altı taşıması simülatörü</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/tr/sitting-hug-simulator/"><img class="preview" data-thumb="sitting-hug-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Oturarak sarılma simülatörü"><div class="card-title"><span class="icon">🛋️</span>Oturarak sarılma simülatörü</div></a>
 </div>
 <div class="scroll-hint-banner" id="scrollHint"><span class="scroll-hint-content">👇 Aşağıda daha fazla simülatör var!</span></div>
 <script>
@@ -158,7 +159,7 @@ window.addEventListener('scroll',updateHint,{passive:true});
 window.addEventListener('resize',updateHint);
 updateHint();
 </script>
-<script src="/thumbs.js?v=20261221"></script>
+<script src="/thumbs.js?v=20261226-1754"></script>
 <script src="/lang-banner.js?v=20261209"></script>
 </body>
 </html>

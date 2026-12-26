@@ -56,7 +56,7 @@ h1::before{content:'';position:absolute;bottom:2px;left:16px;right:16px;height:7
 .link-row{margin-top:6px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
 .sns-link{color:#5c4b3a;text-decoration:none;font-size:.72rem;font-weight:700}
 .secret-row{margin-top:12px;display:flex;justify-content:center}
-.extra-link-btn{display:inline-block;background:rgba(255,204,51,.15);border:1px dashed rgba(140,123,106,.4);color:#8c7b6a;text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:.02em;padding:9px 18px;border-radius:8px;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.extra-link-btn{display:inline-block;background:rgba(255,204,51,.15);border:1px dashed rgba(140,123,106,.4);color:#8c7b6a;text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:.02em;padding:4px 10px;border-radius:7px;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
 .extra-link-btn:hover{background:rgba(255,204,51,.24);border-color:rgba(140,123,106,.62);color:#7a6857}
 .extra-link-btn:focus-visible{outline:3px solid rgba(255,204,51,.45);outline-offset:3px}
 .filter-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%;max-width:600px;margin-bottom:10px}
@@ -87,7 +87,7 @@ body{padding-top:54px}.lang-nav{position:absolute;top:10px;right:10px;z-index:20
 <div class="rule-text">โพสต์ภาพหน้าจอ แก้ไข และลอกลายได้อย่างอิสระ<br><span class="warning">※กรุณางดใช้เพื่อการค้าหรือแสวงหากำไร</span></div>
 <div class="notice-text">เครื่องมือใหม่จะทยอยเพิ่มเมื่อพร้อม<br>ส่งความคิดเห็นและความรู้สึกผ่าน Marshmallow หรือ DM ได้เลย</div>
 <div class="inspiration-credit">แนวคิดการเปรียบเทียบส่วนสูงแบบวางเคียงกันได้รับแรงบันดาลใจจาก <a href="https://hikaku-sitatter.com" target="_blank" rel="noopener">『身長比較したったー』</a> โปรแกรมจำลองความแตกต่างของส่วนสูงในแต่ละฉากนี้เป็นผลงานต้นฉบับของฉัน</div><div class="link-row"><a class="sns-link" href="https://x.com/qwertyaz111">𝕏 (Twitter เดิม) อยู่ที่นี่</a></div>
-<div class="secret-row"><a class="extra-link-btn" href="https://qwertyaz111.itch.io/r18-my-site-hub">❓❓❓</a></div>
+<div class="secret-row"><a class="extra-link-btn" href="https://qwertyaz111.itch.io/r18-my-site-hub">🫣🤫😏</a></div>
 </div>
 <div class="filter-row"><button class="filter-btn active" data-filter="all">ทั้งหมด</button><button class="filter-btn" data-filter="date">ชีวิตประจำวัน / เดต</button><button class="filter-btn" data-filter="dakko">อุ้ม / กอด</button><button class="filter-btn" data-filter="music">ดนตรี</button><button class="filter-btn" data-filter="club">ชมรม / กีฬา</button><button class="filter-btn" data-filter="tool">เครื่องมือ</button><button class="filter-btn" data-filter="game">เกม</button></div>
 <div class="container">
@@ -104,7 +104,7 @@ body{padding-top:54px}.lang-nav{position:absolute;top:10px;right:10px;z-index:20
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/th/kiss-simulator/"><img class="preview" data-thumb="kiss-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="โปรแกรมจำลองการจูบ"><div class="card-title"><span class="icon">💋</span>โปรแกรมจำลองการจูบ</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/th/aiaigasa-simulator/"><img class="preview" data-thumb="aiaigasa-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="โปรแกรมจำลองใช้ร่มร่วมกัน"><div class="card-title"><span class="icon">☔</span>โปรแกรมจำลองใช้ร่มร่วมกัน</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/th/photo-booth-simulator/"><img class="preview" data-thumb="photo-booth-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="โปรแกรมจำลองตู้ถ่ายรูป"><div class="card-title"><span class="icon">📸</span>โปรแกรมจำลองตู้ถ่ายรูป</div></a>
-<a class="card" data-genre="date" href="https://qwertyaz111.github.io/th/sitting-simulator/"><img class="preview" data-thumb="sitting-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="โปรแกรมจำลองนั่งด้วยกัน"><div class="card-title"><span class="icon">🪑</span>โปรแกรมจำลองนั่งด้วยกัน</div></a>
+<a class="card" data-genre="date music" href="https://qwertyaz111.github.io/th/sitting-simulator/"><img class="preview" data-thumb="sitting-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="โปรแกรมจำลองนั่งด้วยกัน"><div class="card-title"><span class="icon">🪑</span>โปรแกรมจำลองนั่งด้วยกัน</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/th/kabedon-simulator/"><img class="preview" data-thumb="kabedon-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="โปรแกรมจำลองคาเบดง"><div class="card-title"><span class="icon">🧱</span>โปรแกรมจำลองคาเบดง</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/th/stay-at-home-date-simulator/"><img class="preview" data-thumb="stay-at-home-date-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="โปรแกรมจำลองเดตที่บ้าน"><div class="card-title"><span class="icon">🏠</span>โปรแกรมจำลองเดตที่บ้าน</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/th/lap-pillow-simulator/"><img class="preview" data-thumb="lap-pillow-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="โปรแกรมจำลองหนุนตัก"><div class="card-title"><span class="icon">🦵</span>โปรแกรมจำลองหนุนตัก</div></a>
@@ -134,6 +134,7 @@ body{padding-top:54px}.lang-nav{position:absolute;top:10px;right:10px;z-index:20
 <a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/th/firemans-carry-simulator/"><img class="preview" data-thumb="firemans-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="ซิมูเลเตอร์อุ้มแบบนักดับเพลิง"><div class="card-title"><span class="icon">🧑‍🚒</span>ซิมูเลเตอร์อุ้มแบบนักดับเพลิง</div></a>
 <a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/th/shoulder-carry-simulator/"><img class="preview" data-thumb="shoulder-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="ซิมูเลเตอร์อุ้มกระสอบข้าว"><div class="card-title"><span class="icon">🌾</span>ซิมูเลเตอร์อุ้มกระสอบข้าว</div></a>
 <a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/th/underarm-carry-simulator/"><img class="preview" data-thumb="underarm-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="ซิมูเลเตอร์อุ้มหนีบข้างลำตัว"><div class="card-title"><span class="icon">🏈</span>ซิมูเลเตอร์อุ้มหนีบข้างลำตัว</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/th/sitting-hug-simulator/"><img class="preview" data-thumb="sitting-hug-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="ซิมูเลเตอร์กอดแบบนั่ง"><div class="card-title"><span class="icon">🛋️</span>ซิมูเลเตอร์กอดแบบนั่ง</div></a>
 </div>
 <div class="scroll-hint-banner" id="scrollHint"><span class="scroll-hint-content">👇 ด้านล่างยังมีโปรแกรมจำลองอีก!</span></div>
 <script>
@@ -158,7 +159,7 @@ window.addEventListener('scroll',updateHint,{passive:true});
 window.addEventListener('resize',updateHint);
 updateHint();
 </script>
-<script src="/thumbs.js?v=20261221"></script>
+<script src="/thumbs.js?v=20261226-1754"></script>
 <script src="/lang-banner.js?v=20261209"></script>
 </body>
 </html>

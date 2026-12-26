@@ -56,7 +56,7 @@ h1::before{content:'';position:absolute;bottom:2px;left:16px;right:16px;height:7
 .link-row{margin-top:6px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
 .sns-link{color:#5c4b3a;text-decoration:none;font-size:.72rem;font-weight:700}
 .secret-row{margin-top:12px;display:flex;justify-content:center}
-.extra-link-btn{display:inline-block;background:rgba(255,204,51,.15);border:1px dashed rgba(140,123,106,.4);color:#8c7b6a;text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:.02em;padding:9px 18px;border-radius:8px;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.extra-link-btn{display:inline-block;background:rgba(255,204,51,.15);border:1px dashed rgba(140,123,106,.4);color:#8c7b6a;text-decoration:none;font-size:.78rem;font-weight:700;letter-spacing:.02em;padding:4px 10px;border-radius:7px;white-space:nowrap;transition:background .2s ease,border-color .2s ease,color .2s ease}
 .extra-link-btn:hover{background:rgba(255,204,51,.24);border-color:rgba(140,123,106,.62);color:#7a6857}
 .extra-link-btn:focus-visible{outline:3px solid rgba(255,204,51,.45);outline-offset:3px}
 .filter-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%;max-width:600px;margin-bottom:10px}
@@ -87,7 +87,7 @@ body{padding-top:54px}.lang-nav{position:absolute;top:10px;right:10px;z-index:20
 <div class="rule-text">Voit vapaasti julkaista kuvakaappauksia, muokata ja jäljentää.<br><span class="warning">*Pidättäydy kaupallisesta tai voittoa tavoittelevasta käytöstä.</span></div>
 <div class="notice-text">Uusia työkaluja lisätään, kun ne valmistuvat.<br>Lähetä mielipiteesi ja palautteesi Marshmallow&#x27;n tai yksityisviestin kautta.</div>
 <div class="inspiration-credit">Idea pituuksien vertaamisesta rinnakkain sai inspiraationsa teoksesta <a href="https://hikaku-sitatter.com" target="_blank" rel="noopener">『身長比較したったー』</a>. Nämä kohtauksittaiset pituuserosimulaattorit ovat omia luomuksiani.</div><div class="link-row"><a class="sns-link" href="https://x.com/qwertyaz111">𝕏 (entinen Twitter)</a></div>
-<div class="secret-row"><a class="extra-link-btn" href="https://qwertyaz111.itch.io/r18-my-site-hub">❓❓❓</a></div>
+<div class="secret-row"><a class="extra-link-btn" href="https://qwertyaz111.itch.io/r18-my-site-hub">🫣🤫😏</a></div>
 </div>
 <div class="filter-row"><button class="filter-btn active" data-filter="all">Kaikki</button><button class="filter-btn" data-filter="date">Arki / Treffit</button><button class="filter-btn" data-filter="dakko">Kanto / Halaukset</button><button class="filter-btn" data-filter="music">Musiikki</button><button class="filter-btn" data-filter="club">Kerho / Urheilu</button><button class="filter-btn" data-filter="tool">Työkalut</button><button class="filter-btn" data-filter="game">Pelit</button></div>
 <div class="container">
@@ -104,7 +104,7 @@ body{padding-top:54px}.lang-nav{position:absolute;top:10px;right:10px;z-index:20
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/fi/kiss-simulator/"><img class="preview" data-thumb="kiss-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Suudelman simulaattori"><div class="card-title"><span class="icon">💋</span>Suudelman simulaattori</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/fi/aiaigasa-simulator/"><img class="preview" data-thumb="aiaigasa-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Yhteisen sateenvarjon simulaattori"><div class="card-title"><span class="icon">☔</span>Yhteisen sateenvarjon simulaattori</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/fi/photo-booth-simulator/"><img class="preview" data-thumb="photo-booth-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Kuvakoppisimulaattori"><div class="card-title"><span class="icon">📸</span>Kuvakoppisimulaattori</div></a>
-<a class="card" data-genre="date" href="https://qwertyaz111.github.io/fi/sitting-simulator/"><img class="preview" data-thumb="sitting-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Yhdessä istumisen simulaattori"><div class="card-title"><span class="icon">🪑</span>Yhdessä istumisen simulaattori</div></a>
+<a class="card" data-genre="date music" href="https://qwertyaz111.github.io/fi/sitting-simulator/"><img class="preview" data-thumb="sitting-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Yhdessä istumisen simulaattori"><div class="card-title"><span class="icon">🪑</span>Yhdessä istumisen simulaattori</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/fi/kabedon-simulator/"><img class="preview" data-thumb="kabedon-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Kabedon-simulaattori"><div class="card-title"><span class="icon">🧱</span>Kabedon-simulaattori</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/fi/stay-at-home-date-simulator/"><img class="preview" data-thumb="stay-at-home-date-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Kotitreffien simulaattori"><div class="card-title"><span class="icon">🏠</span>Kotitreffien simulaattori</div></a>
 <a class="card" data-genre="date" href="https://qwertyaz111.github.io/fi/lap-pillow-simulator/"><img class="preview" data-thumb="lap-pillow-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Sylityynyn simulaattori"><div class="card-title"><span class="icon">🦵</span>Sylityynyn simulaattori</div></a>
@@ -134,6 +134,7 @@ body{padding-top:54px}.lang-nav{position:absolute;top:10px;right:10px;z-index:20
 <a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/fi/firemans-carry-simulator/"><img class="preview" data-thumb="firemans-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Palomieskannon simulaattori"><div class="card-title"><span class="icon">🧑‍🚒</span>Palomieskannon simulaattori</div></a>
 <a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/fi/shoulder-carry-simulator/"><img class="preview" data-thumb="shoulder-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Riisisäkkikannon simulaattori"><div class="card-title"><span class="icon">🌾</span>Riisisäkkikannon simulaattori</div></a>
 <a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/fi/underarm-carry-simulator/"><img class="preview" data-thumb="underarm-carry-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Kainalokannon simulaattori"><div class="card-title"><span class="icon">🏈</span>Kainalokannon simulaattori</div></a>
+<a class="card" data-genre="date dakko" href="https://qwertyaz111.github.io/fi/sitting-hug-simulator/"><img class="preview" data-thumb="sitting-hug-simulator" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="Istumahalauksen simulaattori"><div class="card-title"><span class="icon">🛋️</span>Istumahalauksen simulaattori</div></a>
 </div>
 <div class="scroll-hint-banner" id="scrollHint"><span class="scroll-hint-content">👇 Lisää simulaattoreita alla!</span></div>
 <script>
@@ -158,7 +159,7 @@ window.addEventListener('scroll',updateHint,{passive:true});
 window.addEventListener('resize',updateHint);
 updateHint();
 </script>
-<script src="/thumbs.js?v=20261221"></script>
+<script src="/thumbs.js?v=20261226-1754"></script>
 <script src="/lang-banner.js?v=20261209"></script>
 </body>
 </html>
