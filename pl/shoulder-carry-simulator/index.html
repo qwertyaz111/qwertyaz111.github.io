@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Symulator noszenia jak worek ryżu | Symulator różnicy wzrostu</title>
 <meta name="description" content="Symulator noszenia jak worek ryżu. Wpisz wzrost dwóch osób i porównaj różnicę ich wzrostu oraz budowy ciała w wielu scenach 3D.">
 <link rel="canonical" href="https://qwertyaz111.github.io/pl/shoulder-carry-simulator/">
@@ -32,7 +32,9 @@
 <meta property="og:description" content="Symulator noszenia jak worek ryżu. Wpisz wzrost dwóch osób i porównaj różnicę ich wzrostu oraz budowy ciała w wielu scenach 3D.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qwertyaz111.github.io/pl/shoulder-carry-simulator/">
-<style>*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}iframe{display:block;width:100%;height:100dvh;border:0;background:transparent}</style>
+<style>
+        html, body, button, input, select, a { touch-action: manipulation; }
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}iframe{display:block;width:100%;height:100dvh;border:0;background:transparent}</style>
 </head>
 <body>
 <h1 class="sr-only">🌾 Symulator noszenia jak worek ryżu</h1>
@@ -57,6 +59,23 @@ f.addEventListener('load',fit);
 setInterval(fit,500);
 var t;window.addEventListener('resize',function(){clearTimeout(t);
 t=setTimeout(function(){f.style.height='100dvh';fit();},150);});
+})();
+</script>
+<script>
+// ダブルタップ拡大だけ止める（ピンチ拡大はそのまま）
+(function () {
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', function (e) {
+    const now = Date.now();
+    const t = e.target;
+    const isField = t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA');
+    if (!isField && now - lastTouchEnd <= 350) {
+      e.preventDefault();
+      const btn = t && t.closest ? t.closest('button') : null;
+      if (btn) btn.click();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
 })();
 </script>
 </body>
